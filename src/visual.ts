@@ -21,6 +21,8 @@ import VisualDataChangeOperationKind = powerbi.VisualDataChangeOperationKind;
 import IVisualLicenseManager = powerbi.extensibility.IVisualLicenseManager;
 
 import { VisualFormattingSettingsModel } from "./settings";
+import { STRINGS } from "./strings";
+import { LANDING_ICON } from "./landingIcon";
 import {
     HtmlSubSelectableClass, HtmlSubSelectionHelper, SubSelectableDisplayNameAttribute,
     SubSelectableObjectNameAttribute, SubSelectableTypeAttribute,
@@ -81,7 +83,18 @@ const CALENDARS: string[][] = [
 // ------------------------------------------------------------------------------------------
 
 /** Plan ID tal como aparece en Partner Center (verificado 2026-09-15). */
-const PLAN_ID = "dynamic-matrix-heatmap-tcviz";
+// El plan original se publico a 399 USD por error y Partner Center no deja cambiar el precio de un
+// plan publicado: se crea uno nuevo y el viejo deja de venderse. Se aceptan los dos para que una
+// suscripcion antigua siga funcionando.
+const PLAN_IDS = ["dynamic-matrix-heatmap-pro", "dynamic-matrix-heatmap-tcviz"];
+// Y cualquier otro plan de esta oferta (tramos de usuarios, anual, privados) sin sacar version:
+// el Service ID es editor.oferta.plan. Un plan cuyo nombre diga "free" no da el Pro.
+const OFFER_PREFIX = "tino_callarisa.dynamic-matrix-heatmap.";
+function isOurPaidPlan(spIdentifier: unknown): boolean {
+    const sp = String(spIdentifier ?? "");
+    if (PLAN_IDS.some(id => matchesPlan(sp, id))) { return true; }
+    return sp.startsWith(OFFER_PREFIX) && !/free/i.test(sp.slice(OFFER_PREFIX.length));
+}
 
 /** ServicePlanState es un const enum: en runtime hacen falta los numeros. */
 const STATE_ACTIVE = 1;
@@ -181,6 +194,10 @@ interface ValueOption {
 const DISTINCT_RE = /distinct|distint|eindeutig|uniek|unikat|個別|非重复|고유/i;
 
 const EMPTY_STATE_CLASS = "dmh-empty-state";
+/** Enlaces de la pantalla de inicio. ?ref= permite contar en la web las visitas que llegan desde el visual. */
+const URL_GUIDE = "https://tinocallarisa-web.github.io/dynamic-matrix-heatmap/support.html";
+const URL_VIDEO = "https://www.youtube.com/watch?v=pPf0Bu0H11U";
+const URL_PRODUCT = "https://tcviz.com/product/dynamic-matrix-heatmap/?ref=visual-dm";
 const KEY_SEP = "";
 /** Tope duro por eje: más allá, una tabla deja de ser legible y el DOM se resiente. */
 const MAX_CATS_LIMIT = 200;
@@ -231,6 +248,7 @@ export class Visual implements IVisual {
     /** Totales elegidos por el lector en el panel; null = lo que diga el panel de formato. */
     private totalsOn: boolean | null = null;
     private vpWidth = 0;
+    private vpHeight = 0;
     /** Firma de lo que muestra la barra de controles, para no reconstruirla sin motivo. */
     private controlsSig = "";
     /** Aviso de medida no aditiva colapsada en el cliente. Solo se pinta en edicion. */
@@ -366,6 +384,7 @@ export class Visual implements IVisual {
 
             this.formatMode = !!(options as any).formatMode;
             this.vpWidth = options.viewport?.width || 0;
+            this.vpHeight = options.viewport?.height || 0;
             this.subSelectionHelper.setFormatMode(this.formatMode);
             this.syncSelectionFromFilters(options);
             this.renderFromDataView(dataView);
@@ -883,8 +902,22 @@ export class Visual implements IVisual {
     /** Modo edicion (ViewMode: View=0, Edit=1, InFocusEdit=2). Sin viewMode se trata como lectura. */
     /** Texto localizado con respaldo: si falta el recurso, se usa el ingles, nunca la clave. */
     private texto(clave: string, respaldo: string): string {
+        // Primero la tabla del bundle (src/strings.ts): Desktop solo traduce con getDisplayName las
+        // claves declaradas en capabilities.json, y los textos propios del visual no lo estan.
+        const propio = this.stringsFor()?.[clave];
+        if (propio) { return propio; }
         const s = this.localization?.getDisplayName(clave);
         return (!s || s === clave) ? respaldo : s;
+    }
+
+    private stringsFor(): Record<string, string> | undefined {
+        const loc = String((this.host as any)?.locale || "");
+        if (!loc || /^en/i.test(loc)) { return undefined; }
+        if (STRINGS[loc]) { return STRINGS[loc]; }
+        // es-MX, fr-CA, pt...: el idioma sin region; pt sin region cae en pt-BR, el primero por orden.
+        const lang = loc.split("-")[0].toLowerCase();
+        const k = Object.keys(STRINGS).sort().find(x => x.toLowerCase().startsWith(lang + "-"));
+        return k ? STRINGS[k] : undefined;
     }
 
     private isEditing(): boolean {
@@ -933,7 +966,7 @@ export class Visual implements IVisual {
                         this.licenseResolved = true;
                         const plans: any[] = result?.plans ?? [];
                         // Warning es periodo de gracia por un problema de pago: sigue siendo usable.
-                        if (plans.some(p => matchesPlan(p.spIdentifier, PLAN_ID) &&
+                        if (plans.some(p => isOurPaidPlan(p.spIdentifier) &&
                             (p.state === STATE_ACTIVE || p.state === STATE_WARNING))) {
                             this.isPro = true;
                         }
@@ -2182,6 +2215,7 @@ export class Visual implements IVisual {
     // ==========================================================================================
 
     private showMessage(msg: string): void {
+        this.messageEl.classList.remove("dmh-landing", "dmh-landing-l", "dmh-landing-m", "dmh-landing-s");
         this.messageEl.textContent = msg;
         this.messageEl.style.display = "flex";
     }
@@ -2198,9 +2232,132 @@ export class Visual implements IVisual {
         this.watermarkEl.style.display = "none";
     }
 
+    /**
+     * Pantalla de inicio: que es, como empezar con los pozos reales, ayuda y que anade el Pro.
+     * Tres tamanos segun el recuadro. Los enlaces solo se abren al hacer clic (host.launchUrl);
+     * el Pro es una linea de texto, sin boton de compra, y no sale si ya hay licencia.
+     */
     private renderLandingPage(): void {
         this.clearAll();
-        this.showMessage(this.texto("Visual_Landing", "Add Dimensions (at least 2) and a Measure to build the dynamic matrix. Optional: an ID in Detail (rows) makes averages and distinct counts exact. Pro plan on Microsoft AppSource: up to 10 dimensions and 5 measures, distinct counts, percentage values, totals and row groups."));
+        const el = this.messageEl;
+        clearElement(el);
+        const w = this.vpWidth, h = this.vpHeight;
+        const size = (w >= 600 && h >= 340) ? "l" : (w >= 360 && h >= 220) ? "m" : "s";
+        el.classList.remove("dmh-landing-l", "dmh-landing-m", "dmh-landing-s");
+        el.classList.add("dmh-landing", "dmh-landing-" + size);
+        el.style.display = "flex";
+        const hc = this.isHighContrast;
+        const fg = hc ? this.hcForeground : "";
+        const t = (k: string, d: string) => this.texto(k, d);
+        const mk = (tag: string, cls?: string, text?: string): HTMLElement => {
+            const n = document.createElement(tag);
+            if (cls) { n.className = cls; }
+            if (text !== undefined) { n.textContent = text; }
+            if (fg) { n.style.color = fg; }
+            return n;
+        };
+        const dims = t("Visual_Dimensions", "Dimensions");
+        const meas = t("Visual_Measures", "Measures");
+        const box = mk("div", "dmh-l-box");
+        el.appendChild(box);
+
+        const head = mk("div", "dmh-l-head");
+        const img = document.createElement("img");
+        img.src = LANDING_ICON;
+        img.alt = "";
+        img.className = "dmh-l-icon";
+        head.appendChild(img);
+        const titles = mk("div");
+        titles.appendChild(mk("div", "dmh-l-title", "Dynamic Matrix Heatmap"));
+        if (size !== "s") {
+            titles.appendChild(mk("div", "dmh-l-tag", size === "l"
+                ? t("Landing_Tagline", "Cross any two dimensions and see where the value concentrates.")
+                : t("Landing_TaglineShort", "See where the value concentrates.")));
+        }
+        head.appendChild(titles);
+        box.appendChild(head);
+
+        const links: [string, string, string, string][] = [
+            ["guide", t("Landing_Guide", "Guide"), t("Landing_GuideSub", "support page"), URL_GUIDE],
+            ["video", t("Landing_Video", "Video"), "YouTube", URL_VIDEO],
+            ["web", t("Landing_Product", "Product page"), "tcviz.com", URL_PRODUCT]
+        ];
+        const link = (txt: string, url: string, cls: string): HTMLElement => {
+            const a = mk("a", cls) as HTMLAnchorElement;
+            a.href = url;
+            a.setAttribute("role", "link");
+            a.tabIndex = 0;
+            a.textContent = txt;
+            if (hc) { a.style.background = "transparent"; a.style.borderColor = fg; }
+            const open = (e: Event) => { e.preventDefault(); e.stopPropagation(); this.host.launchUrl(url); };
+            a.addEventListener("click", open);
+            a.addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { open(e); } });
+            return a;
+        };
+
+        if (size === "s") {
+            box.appendChild(mk("p", "dmh-l-do", t("Landing_Small", "Add {dims} (2 or more) and {meas}.")
+                .replace("{dims}", dims).replace("{meas}", meas)));
+            const row = mk("div", "dmh-l-inline");
+            row.appendChild(link(links[0][1], links[0][3], "dmh-l-a"));
+            row.appendChild(link(links[1][1], links[1][3], "dmh-l-a"));
+            box.appendChild(row);
+            return;
+        }
+
+        const steps = mk("ol", "dmh-l-steps");
+        const step = (n: number, well: string | null, txt: string) => {
+            const li = mk("li");
+            const num = mk("b", "dmh-l-n", String(n));
+            if (hc) { num.style.background = fg; num.style.color = this.hcBackground; }
+            li.appendChild(num);
+            const sp = mk("span");
+            if (well) { sp.appendChild(mk("strong", "dmh-l-well", well)); sp.appendChild(document.createTextNode(" \u00b7 " + txt)); }
+            else { sp.textContent = txt; }
+            li.appendChild(sp);
+            steps.appendChild(li);
+        };
+        const L = size === "l";
+        step(1, dims, L ? t("Landing_Step1", "two or more columns: region, product, month") : t("Landing_Step1Short", "two or more columns"));
+        step(2, meas, L ? t("Landing_Step2", "the value to colour, such as sales") : t("Landing_Step2Short", "the value to colour"));
+        step(3, null, L ? t("Landing_Step3", "Pick the row and column dimensions in the side panel") : t("Landing_Step3Short", "Pick rows and columns in the side panel"));
+
+        if (L) {
+            const cols = mk("div", "dmh-l-cols");
+            const c1 = mk("div");
+            c1.appendChild(mk("div", "dmh-l-lbl", t("Landing_Start", "Start in 3 steps")));
+            c1.appendChild(steps);
+            const c2 = mk("div");
+            c2.appendChild(mk("div", "dmh-l-lbl", t("Landing_Help", "Help")));
+            const list = mk("div", "dmh-l-links");
+            for (const [, txt, sub, url] of links) {
+                const a = link(txt, url, "dmh-l-card");
+                a.appendChild(mk("small", "dmh-l-sub", sub));
+                list.appendChild(a);
+            }
+            c2.appendChild(list);
+            cols.appendChild(c1);
+            cols.appendChild(c2);
+            box.appendChild(cols);
+        } else {
+            box.appendChild(steps);
+            const row = mk("div", "dmh-l-inline");
+            row.appendChild(link(links[0][1], links[0][3], "dmh-l-a"));
+            row.appendChild(link(links[1][1], links[1][3], "dmh-l-a"));
+            row.appendChild(link("tcviz.com", links[2][3], "dmh-l-a"));
+            box.appendChild(row);
+        }
+
+        if (!this.isPro) {
+            const pro = mk("div", "dmh-l-pro");
+            const chip = mk("span", "dmh-l-chip", "Pro");
+            if (hc) { chip.style.background = "transparent"; chip.style.border = "1px solid " + fg; }
+            pro.appendChild(chip);
+            pro.appendChild(mk("span", undefined, L
+                ? t("Landing_Pro", "Up to 10 dimensions and 5 measures, distinct counts, totals and row groups. 30-day free trial on AppSource.")
+                : t("Landing_ProShort", "10 dimensions, 5 measures, distinct counts, totals. 30-day trial.")));
+            box.appendChild(pro);
+        }
     }
 
     // ==========================================================================================

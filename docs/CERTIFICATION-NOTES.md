@@ -1,12 +1,19 @@
 # Certification Notes — Dynamic Matrix Heatmap
 
-**Version 1.2.0.0 · TCViz**
+**Version 1.2.0.1 · TCViz**
 
 > The text to paste into *Notes for certification* is `docs/CERTIFICATION-NOTES-SHORT.txt`: that field
 > truncates at 2,500 characters without warning. This file is the full reference, reached through the
 > `certification` branch.
 
 ---
+
+## 1.2.0.1 — what changed for review
+
+- **Start screen** (`supportsLandingPage`): with no fields the visual shows the steps with the real well names, links to the support page, the video and the tcviz.com product page, and one text line on what Pro adds. No purchase UI. Three layouts by size; high contrast follows the host palette.
+- **Links** open only on click or Enter, through `host.launchUrl`. The visual makes no request of its own; the icon is embedded.
+- **Texts in the bundle** (`src/strings.ts`, 12 languages): Desktop only resolves with `getDisplayName` the keys declared in capabilities.json, so the side panel and notes showed in English.
+- **Licence:** new plan `dynamic-matrix-heatmap-pro` (the original was published with a wrong price and cannot be edited). Both IDs, and any other paid plan of this offer, are accepted on the full Service ID.
 
 ## 1.2.0.0 — what changed for review
 

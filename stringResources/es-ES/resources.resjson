@@ -121,5 +121,22 @@
   "Visual_ValueFont": "Fuente de los valores",
   "Visual_ValueSize": "Tamaño de los valores",
   "Visual_Values": "Valores",
-  "Visual_Values_Desc": "Absoluto o porcentaje se elige en el propio visual, con el desplegable Mostrar como junto a Valor, y cada medida recuerda el suyo."
+  "Visual_Values_Desc": "Absoluto o porcentaje se elige en el propio visual, con el desplegable Mostrar como junto a Valor, y cada medida recuerda el suyo.",
+  "Landing_Tagline": "Cruza dos dimensiones cualesquiera y mira dónde se concentra el valor.",
+  "Landing_TaglineShort": "Mira dónde se concentra el valor.",
+  "Landing_Start": "Empieza en 3 pasos",
+  "Landing_Step1": "dos o más columnas: región, producto, mes",
+  "Landing_Step1Short": "dos o más columnas",
+  "Landing_Step2": "el valor que se colorea, como las ventas",
+  "Landing_Step2Short": "el valor que se colorea",
+  "Landing_Step3": "Elige las dimensiones de filas y columnas en el panel lateral",
+  "Landing_Step3Short": "Elige filas y columnas en el panel lateral",
+  "Landing_Help": "Ayuda",
+  "Landing_Guide": "Guía",
+  "Landing_GuideSub": "página de soporte",
+  "Landing_Video": "Vídeo",
+  "Landing_Product": "Ficha del producto",
+  "Landing_Pro": "Hasta 10 dimensiones y 5 medidas, recuentos distintos, totales y grupos de filas. Prueba gratis de 30 días en AppSource.",
+  "Landing_ProShort": "10 dimensiones, 5 medidas, recuentos distintos, totales. Prueba de 30 días.",
+  "Landing_Small": "Añade {dims} (2 o más) y {meas}."
 }

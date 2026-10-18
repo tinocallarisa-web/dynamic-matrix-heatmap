@@ -7,6 +7,19 @@ four-part version scheme (`major.minor.patch.build`).
 
 ---
 
+## [1.2.0.1] — 2026-10-18
+
+### Added
+
+- **Start screen.** An empty visual now shows what it does, the three steps to start with the real field names, links to the guide, the video and the product page, and what Pro adds. It adapts to the size of the visual (large, medium, small), follows high contrast and the report language. Links open only when clicked.
+
+### Fixed
+
+- **Texts in the report language.** The side panel, notes and messages were translated but Power BI Desktop showed them in English: Desktop only translates text declared in the field and format panes. They now travel inside the visual, in 12 languages.
+- **Licence.** The Pro plan is recognised under its new plan ID and the original one, and under any other paid plan of this offer, so new plans need no new version.
+
+---
+
 ## [1.2.0.0] — 2026-10-12
 
 The matrix becomes a pivot table: the reader chooses how values are shown, groups rows with subtotals, and sorts.

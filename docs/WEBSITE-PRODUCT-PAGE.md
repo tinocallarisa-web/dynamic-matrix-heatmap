@@ -1,6 +1,6 @@
 # Dynamic Matrix Heatmap — Product Page Content
 
-**Version 1.2.0.0 · TCViz**
+**Version 1.2.0.1 · TCViz**
 Video: https://www.youtube.com/watch?v=pPf0Bu0H11U
 
 Content for the four tabs of the product page on the TCViz website. Rules: compare only with the

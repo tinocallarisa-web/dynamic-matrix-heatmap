@@ -4,7 +4,7 @@ A Power BI custom visual: **a pivot table with a heatmap that the reader turns.*
 value and how it is shown are dropdowns inside the visual — no edit rights, no request to a developer,
 no DAX.
 
-![Version](https://img.shields.io/badge/version-1.2.0.0-2B6CB0)
+![Version](https://img.shields.io/badge/version-1.2.0.1-2B6CB0)
 ![API](https://img.shields.io/badge/Power%20BI%20API-5.11.1-1F4E80)
 
 ## What it does

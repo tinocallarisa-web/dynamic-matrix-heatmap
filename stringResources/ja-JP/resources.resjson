@@ -121,5 +121,22 @@
   "Visual_ValueFont": "値のフォント",
   "Visual_ValueSize": "値のサイズ",
   "Visual_Values": "値",
-  "Visual_Values_Desc": "絶対値か割合かはビジュアル内の [値] の横にある [表示形式] で選び、各メジャーがその選択を記憶します。"
+  "Visual_Values_Desc": "絶対値か割合かはビジュアル内の [値] の横にある [表示形式] で選び、各メジャーがその選択を記憶します。",
+  "Landing_Tagline": "任意の 2 つのディメンションを掛け合わせ、値が集中する箇所を確認します。",
+  "Landing_TaglineShort": "値が集中する箇所を確認します。",
+  "Landing_Start": "3 ステップで開始",
+  "Landing_Step1": "2 つ以上の列: 地域、製品、月",
+  "Landing_Step1Short": "2 つ以上の列",
+  "Landing_Step2": "色分けする値 (売上など)",
+  "Landing_Step2Short": "色分けする値",
+  "Landing_Step3": "サイド パネルで行と列のディメンションを選択します",
+  "Landing_Step3Short": "サイド パネルで行と列を選択",
+  "Landing_Help": "ヘルプ",
+  "Landing_Guide": "ガイド",
+  "Landing_GuideSub": "サポート ページ",
+  "Landing_Video": "ビデオ",
+  "Landing_Product": "製品ページ",
+  "Landing_Pro": "最大 10 ディメンションと 5 メジャー、個別のカウント、合計、行グループ。AppSource で 30 日間の無料試用版。",
+  "Landing_ProShort": "10 ディメンション、5 メジャー、個別のカウント、合計。30 日間の試用版。",
+  "Landing_Small": "{dims} (2 つ以上) と {meas} を追加します。"
 }

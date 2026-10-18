@@ -1,4 +1,4 @@
-Dynamic Matrix Heatmap 1.2.0.0 - GUID dynamicMatrixHeatmap790912782D2A48CE80E680D64C793458
+Dynamic Matrix Heatmap 1.2.0.1 - GUID dynamicMatrixHeatmap790912782D2A48CE80E680D64C793458
 
 SOURCE CODE
 github.com/tinocallarisa-web/dynamic-matrix-heatmap, branch "certification".
@@ -8,35 +8,34 @@ Full notes in docs/CERTIFICATION-NOTES.md.
 TESTING THE PREMIUM FEATURES - NO KEY NEEDED
 There is no activation key: Pro is granted by the AppSource plan through
 IVisualLicenseManager, so none exists outside the marketplace. You do not need one.
-The submitted package already renders every premium feature: import this .pbiviz and
-open a report in EDIT mode without a licence. Each Pro capability is drawn WORKING
-under a "Pro preview" watermark naming it - same code, same data. Reading view shows
-the free result, so a published report never uses an unpaid feature.
+Import this .pbiviz and open a report in EDIT mode without a licence: each Pro
+capability is drawn WORKING under a "Pro preview" watermark naming it. Reading view
+shows the free result, so a published report never uses an unpaid feature.
+
+WHAT CHANGED SINCE 1.2.0.0
+1. Start screen (supportsLandingPage): insert the visual with no fields. It shows the
+steps with the real well names, three links and one line on what Pro adds (text only,
+no purchase UI). It adapts to the visual size and to high contrast.
+2. Links open ONLY on click or Enter, through host.launchUrl: support page, YouTube
+video, tcviz.com product page. The visual makes no request of its own.
+3. The visual's own texts (side panel, notes, start screen) travel in the bundle in
+12 languages: Desktop only resolves keys declared in capabilities.json.
+4. Licence: a new plan dynamic-matrix-heatmap-pro replaces one published with a wrong
+price; both are accepted, matched on the full Service ID.
 
 WHAT TO CHECK
-Bind 4 Dimensions and 2 Measures. Pick X, Y, Value in the bar. Editing, no licence:
-Show as and Group rows appear with the watermark; Group rows adds subtotal rows that
-open and close. Click a cell: other visuals filter (tuple filter on X, Y and, with
-groups, the group). Click a column header: rows sort. Bookmark, leave, return: the
-selection comes back. Format mode: click a header or a value - on-object panes.
-
-WHAT CHANGED SINCE 1.1.0.0
-Show as moved from the format pane into the visual (per measure). Row groups with
-subtotals, order by similarity, Others (smallest categories grouped so totals add up),
-sorting, colour rules, schemes, templates, on-object formatting, 12 locales.
-Detail (rows) is the former distinctFields role renamed; the Weights role was removed.
-New dependency: powerbi-visuals-utils-onobjectutils (Microsoft). No new privilege.
+Empty visual: start screen; resize it. Then bind 4 Dimensions and 2 Measures, pick X,
+Y, Value. Editing, no licence: Show as and Group rows appear with the watermark. Click
+a cell: other visuals filter. Bookmark, leave, return: the selection comes back.
 
 FETCHMOREDATA WARNING
 pbiviz only detects fetchMoreData for table mappings; this visual is categorical and
-calls host.fetchMoreData(true) in renderFromDataView, capped at 20 segments.
+calls host.fetchMoreData(true), capped at 20 segments.
 
 PRIVACY
-No network calls, no telemetry. privileges []. persistProperties stores the view
-(fields picked, Show as per measure, sort column, closed groups) in the .pbix. The
-TupleFilter $schema is an identifier, not a requested URL. No innerHTML.
+No network calls, no telemetry. privileges []. The start-screen icon is embedded in
+the package. persistProperties stores the view in the .pbix. No innerHTML.
 
-Rendering events: one started/finished pair per update(); sorting, group toggles and
-licence repaints redraw without calling update(). eslint 0.
+Rendering events: one started/finished pair per update(). eslint 0.
 Video https://www.youtube.com/watch?v=pPf0Bu0H11U
 Support/privacy/terms: tinocallarisa-web.github.io/dynamic-matrix-heatmap/

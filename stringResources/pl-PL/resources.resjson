@@ -121,5 +121,22 @@
   "Visual_ValueFont": "Czcionka wartości",
   "Visual_ValueSize": "Rozmiar wartości",
   "Visual_Values": "Wartości",
-  "Visual_Values_Desc": "Wartość bezwzględną lub procent wybiera się w samej wizualizacji, na liście Pokaż jako obok Wartość, a każda miara pamięta swój wybór."
+  "Visual_Values_Desc": "Wartość bezwzględną lub procent wybiera się w samej wizualizacji, na liście Pokaż jako obok Wartość, a każda miara pamięta swój wybór.",
+  "Landing_Tagline": "Zestaw dowolne dwa wymiary i zobacz, gdzie koncentruje się wartość.",
+  "Landing_TaglineShort": "Zobacz, gdzie koncentruje się wartość.",
+  "Landing_Start": "Zacznij w 3 krokach",
+  "Landing_Step1": "dwie lub więcej kolumn: region, produkt, miesiąc",
+  "Landing_Step1Short": "dwie lub więcej kolumn",
+  "Landing_Step2": "wartość do pokolorowania, np. sprzedaż",
+  "Landing_Step2Short": "wartość do pokolorowania",
+  "Landing_Step3": "Wybierz wymiary wierszy i kolumn w panelu bocznym",
+  "Landing_Step3Short": "Wybierz wiersze i kolumny w panelu bocznym",
+  "Landing_Help": "Pomoc",
+  "Landing_Guide": "Przewodnik",
+  "Landing_GuideSub": "strona pomocy",
+  "Landing_Video": "Wideo",
+  "Landing_Product": "Strona produktu",
+  "Landing_Pro": "Do 10 wymiarów i 5 miar, liczby unikatowe, sumy i grupy wierszy. 30-dniowy bezpłatny okres próbny w AppSource.",
+  "Landing_ProShort": "10 wymiarów, 5 miar, liczby unikatowe, sumy. 30 dni próbnie.",
+  "Landing_Small": "Dodaj {dims} (2 lub więcej) i {meas}."
 }

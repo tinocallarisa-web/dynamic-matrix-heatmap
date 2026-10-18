@@ -23,85 +23,99 @@
 </head>
 <body>
   <h1>Changelog — Dynamic Matrix Heatmap</h1>
-  <p class="meta">Current version <strong>1.2.0.0</strong> &nbsp;|&nbsp;
+  <p class="meta">Current version <strong>1.2.0.1</strong> &nbsp;|&nbsp;
     <a href="support.html">Support</a> &nbsp;|&nbsp;
     <a href="mailto:support@tcviz.com">support@tcviz.com</a></p>
 
   <p>All notable changes to Dynamic Matrix Heatmap are documented here.</p>
   <p>This project follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">Keep a Changelog</a> and the Power BI four-part version scheme (<code>major.minor.patch.build</code>).</p>
+  <h2 id="v1.2.0.1">1.2.0.1 <span class="date">2026-10-18</span></h2>
+  <h3 class="kind kind-added">Added</h3>
+  <ul>
+  <li><strong>Start screen.</strong> An empty visual now shows what it does, the three steps to start with the real field names, links to the guide, the video and the product page, and what Pro adds. It adapts to the size of the visual (large, medium, small), follows high contrast and the report language. Links open only when clicked.</li>
+  </ul>
+  <h3 class="kind kind-fixed">Fixed</h3>
+  <ul>
+  <li><strong>Texts in the report language.</strong> The side panel, notes and messages were translated but Power BI Desktop showed them in English: Desktop only translates text declared in the field and format panes. They now travel inside the visual, in 12 languages.</li>
+  <li><strong>Licence.</strong> The Pro plan is recognised under its new plan ID and the original one, and under any other paid plan of this offer, so new plans need no new version.</li>
+  </ul>
   <h2 id="v1.2.0.0">1.2.0.0 <span class="date">2026-10-12</span></h2>
   <p>The matrix becomes a pivot table: the reader chooses how values are shown, groups rows with subtotals, and sorts.</p>
   <h3 class="kind kind-added">Added</h3>
   <ul>
-    <li><strong>Controls in a side panel.</strong> The dropdowns sit in a panel on the left, each with its label and its value in full; it folds to a thin strip, and starts folded on narrow visuals. Format → Layout → Controls moves them to a top bar (which now wraps and keeps every dropdown readable) or hides them in reading view.</li>
-    <li><strong>Totals in the panel (Pro).</strong> A Totals tick box lets the reader add the total column and row; the Format pane sets how the report opens.</li>
-    <li><strong>Show as, in the visual (Pro).</strong> A dropdown next to Value switches the active measure between absolute, % of row, % of column and % of grand total, and each measure remembers its own. The reader can change it, like X and Y. The same measure no longer needs to be added twice — which did not work anyway: Power BI treats two copies of the same field as one, so renaming one renamed both.</li>
-    <li><strong>Group rows (Pro).</strong> A third dimension groups the rows, with a subtotal row per group that opens and closes, and a button to open or close all. Subtotals are colored on their own scale, so with the groups closed the pivot is a heatmap of the groups; clicking a subtotal selects that column for the whole group. Each cell is computed from the rows of its own group, and clicking it filters by column, row and group.</li>
-    <li><strong>Order by similarity (Pro).</strong> Rows or columns with the same pattern are placed together, by hierarchical clustering of their profiles.</li>
-    <li><strong>Detail (rows).</strong> One optional ID — order, ticket, customer — makes averages exact for any X/Y pair. Free.</li>
-    <li><strong>Exact distinct counts without a separate well.</strong> A measure set to Count (Distinct) in the field well is counted exactly when that column is also in Dimensions or Detail (rows).</li>
-    <li><strong>Others.</strong> Beyond Maximum rows or columns (default 25, up to 200), the categories with the smallest totals are grouped in one Others row or column, so totals still add up, and a note says how many. Others is drawn last and does not stretch the color scale.</li>
-    <li><strong>Sorting.</strong> Row and column order by name or total; click a column header to sort the rows by it; days of the week and months in calendar order in six languages.</li>
-    <li><strong>Color rules.</strong> Up to three rules paint the cells that meet a threshold, over the gradient.</li>
-    <li><strong>12 color schemes and 5 style templates</strong> (Classic, Clean, Tiles, Contrast, Compact), space between cells and rounded corners. Text on dark cells turns white automatically.</li>
-    <li><strong>Format on the canvas.</strong> Click the values, the headers or the dropdown bar in format mode to format them.</li>
-    <li><strong>12 languages.</strong> The Format pane and the panel in the visual — which until now was always in English, together with the notes and the Total label.</li>
+  <li><strong>Controls in a side panel.</strong> The dropdowns sit in a panel on the left, each with its label and its value in full; it folds to a thin strip, and starts folded on narrow visuals. Format → Layout → Controls moves them to a top bar (which now wraps and keeps every dropdown readable) or hides them in reading view.</li>
+  <li><strong>Totals in the panel (Pro).</strong> A Totals tick box lets the reader add the total column and row; the Format pane sets how the report opens.</li>
+  <li><strong>Show as, in the visual (Pro).</strong> A dropdown next to Value switches the active measure between absolute, % of row, % of column and % of grand total, and each measure remembers its own. The reader can change it, like X and Y. The same measure no longer needs to be added twice — which did not work anyway: Power BI treats two copies of the same field as one, so renaming one renamed both.</li>
+  <li><strong>Group rows (Pro).</strong> A third dimension groups the rows, with a subtotal row per group that opens and closes, and a button to open or close all. Subtotals are colored on their own scale, so with the groups closed the pivot is a heatmap of the groups; clicking a subtotal selects that column for the whole group. Each cell is computed from the rows of its own group, and clicking it filters by column, row and group.</li>
+  <li><strong>Order by similarity (Pro).</strong> Rows or columns with the same pattern are placed together, by hierarchical clustering of their profiles.</li>
+  <li><strong>Detail (rows).</strong> One optional ID — order, ticket, customer — makes averages exact for any X/Y pair. Free.</li>
+  <li><strong>Exact distinct counts without a separate well.</strong> A measure set to Count (Distinct) in the field well is counted exactly when that column is also in Dimensions or Detail (rows).</li>
+  <li><strong>Others.</strong> Beyond Maximum rows or columns (default 25, up to 200), the categories with the smallest totals are grouped in one Others row or column, so totals still add up, and a note says how many. Others is drawn last and does not stretch the color scale.</li>
+  <li><strong>Sorting.</strong> Row and column order by name or total; click a column header to sort the rows by it; days of the week and months in calendar order in six languages.</li>
+  <li><strong>Color rules.</strong> Up to three rules paint the cells that meet a threshold, over the gradient.</li>
+  <li><strong>12 color schemes and 5 style templates</strong> (Classic, Clean, Tiles, Contrast, Compact), space between cells and rounded corners. Text on dark cells turns white automatically.</li>
+  <li><strong>Format on the canvas.</strong> Click the values, the headers or the dropdown bar in format mode to format them.</li>
+  <li><strong>12 languages.</strong> The Format pane and the panel in the visual — which until now was always in English, together with the notes and the Total label.</li>
   </ul>
   <h3 class="kind kind-fixed">Fixed</h3>
   <ul>
-    <li><strong>Only the first 25 categories of an axis were shown, and totals left the rest out without saying so.</strong> Replaced by Others, with a note.</li>
-    <li><strong>The note that an average or a non-additive measure is not exact appeared one render late.</strong> It now appears with the matrix it refers to.</li>
-    <li><strong>Two copies of the same measure shared their percentage setting, and renaming one left it behind.</strong> Settings are now kept per field and position.</li>
+  <li><strong>Only the first 25 categories of an axis were shown, and totals left the rest out without saying so.</strong> Replaced by Others, with a note.</li>
+  <li><strong>The note that an average or a non-additive measure is not exact appeared one render late.</strong> It now appears with the matrix it refers to.</li>
+  <li><strong>Two copies of the same measure shared their percentage setting, and renaming one left it behind.</strong> Settings are now kept per field and position.</li>
   </ul>
   <h3 class="kind kind-changed">Changed</h3>
   <ul>
-    <li><strong>Distinct count of is now Detail (rows).</strong> Same well, new meaning: fields already in it stay, and are still offered as distinct counts (Pro).</li>
-    <li><strong>Weights for averages is removed.</strong> Detail (rows) makes averages exact without a weight. A field left in it is no longer used; reports that relied on it show an average of averages, with the note, until an ID is added to Detail (rows).</li>
-    <li><strong>Show value as is no longer in the Format pane;</strong> it is the Show as dropdown in the visual. Reports keep the mode they had.</li>
-    <li><strong>The Values card description</strong> no longer mentions Aggregation and Number format, removed in 1.1.0.0.</li>
+  <li><strong>Distinct count of is now Detail (rows).</strong> Same well, new meaning: fields already in it stay, and are still offered as distinct counts (Pro).</li>
+  <li><strong>Weights for averages is removed.</strong> Detail (rows) makes averages exact without a weight. A field left in it is no longer used; reports that relied on it show an average of averages, with the note, until an ID is added to Detail (rows).</li>
+  <li><strong>Show value as is no longer in the Format pane;</strong> it is the Show as dropdown in the visual. Reports keep the mode they had.</li>
+  <li><strong>The Values card description</strong> no longer mentions Aggregation and Number format, removed in 1.1.0.0.</li>
   </ul>
   <h2 id="v1.1.0.0">1.1.0.0 <span class="date">2026-09-28</span></h2>
   <h3 class="kind kind-fixed">Fixed</h3>
   <ul>
-    <li><strong>A counted field showed the number of groups, not the count.</strong> With five dimensions
-      bound and two chosen, <code>Count of total_sales</code> read 52 in the matrix against 4,908 in a card
-      over the same field. Power BI sends one partial count per row group and they have to be added; the
-      code returned how many groups there were. Row totals, column totals and the grand total were wrong
-      the same way, and consistently so &mdash; which is what made the number look plausible.</li>
-    <li><strong>A distinct count bound as a measure was silently added up.</strong> A customer who buys in
-      two regions sits in two combinations, so adding them counts that customer twice. It is now reported
-      as an operation that cannot be combined. For exact unique counts, use the <em>Distinct count of</em>
-      well with the raw ID column.</li>
-    <li><strong>Numbers ignored the report&rsquo;s locale.</strong> The model&rsquo;s format string was
-      honoured but the separators were not, so a reader in Spain saw <code>1,234.56</code> where the rest
-      of the report writes <code>1.234,56</code>.</li>
-    <li><strong>The banner naming the blocked feature never reached the reader.</strong> Power BI shows one
-      notification at a time and the last replaces the previous, so the generic Upgrade bar overwrote the
-      message saying <em>which</em> capability was Pro. The Upgrade bar now follows about 10 s later.</li>
-    <li><strong>&ldquo;Edit interactions&rdquo; was ignored</strong>, and the per-measure settings were
-      being written into the report in reading view, where there is no format pane to keep in sync.</li>
-    <li><strong>Dragging a field into &ldquo;Distinct count of&rdquo; without a licence did nothing and
-      said nothing.</strong> The free-tier notice now names what was actually withheld.</li>
+  <li><strong>A counted field showed the number of groups, not the count.</strong> With five dimensions bound and two chosen, a field the field well counts (<code>Count of total_sales</code>) read 52 in the matrix against 4,908 in a card over the same field. Power BI sends one partial count per row group, and collapsing to the chosen X/Y pair means adding those partials; the code returned how many groups there were instead. Row totals, column totals and the grand total were wrong the same way, and consistently so — which is what made the number look plausible.</li>
   </ul>
-  <h3 class="kind kind-added">Added</h3>
+  <h3 class="kind kind-removed">Removed</h3>
   <ul>
-    <li><strong>A Weights field well, so averages come out right.</strong> Because X and Y are picked
-      inside the visual, after the query has run, averages had to be combined without weights &mdash; every
-      combination counting the same whether it held one row or ten thousand. Bind a row count to
-      <em>Weights for averages</em> and the result is the weighted average, the same number the native
-      matrix shows.</li>
-    <li><strong>Bookmark support</strong>, <strong>Spanish in the format pane</strong>, and a note while
-      editing when a measure cannot be combined correctly.</li>
+  <li><strong>The Aggregation and Number format settings are gone from the format pane.</strong> Both repeated a decision Power BI already takes, in a worse place. Aggregation belongs to the field well, where the same field can be bound twice — as Sum and as Count — and both appear in the visual's measure list, each aggregated by the engine itself. Number format belongs to the model, whose format string the visual already honours, now in the report's own locale. Two controls that duplicate the system are not flexibility, they are a second place to look and a second answer to reconcile. What is left in the card is what nothing else gives you here: the percentage view and the totals. Reports that set either of them keep working — the aggregation falls back to what the field well applied, and the format to the model's.</li>
+  </ul>
+  <ul>
+  <li><strong>“Count of rows” is gone, because this visual cannot know it.</strong> The data mapping is categorical, so Power BI groups by the cross product of every bound dimension: each row the visual receives is one unique combination, not a row of your table. The option returned the number of combinations — a number that looks like a count and is not one. There is no way to deliver what the label promised, so the option was removed rather than made to look right. A report saved with it selected falls back to Auto. Counting is still available where it is exact: apply Count in the field well, or use the Distinct count of well.</li>
+  </ul>
+  <ul>
+  <li><strong>The banner naming the blocked feature never reached the reader.</strong> Power BI shows one notification at a time and the last call replaces the previous one. <code>notifyFeatureBlocked</code> and <code>notifyLicenseRequired</code> were called back to back, so the message saying *which* capability was Pro was overwritten instantly by the generic Upgrade bar: the reader was asked to buy without being told what for. The sequence is now <code>clearLicenseNotification</code> → the banner naming the feature → and, about 10 s later, the Upgrade bar. The timer is cancelled if the licence arrives or the Pro capability is switched off in the meantime, and in <code>destroy()</code>, because Power BI recreates the visual on every page change.</li>
+  <li><strong>Numbers ignored the report's locale.</strong> The format string from the model was honoured, but <code>valueFormatter.create()</code> was called without <code>cultureSelector</code>, so the formatter fell back to its default culture. A reader in Spain, Germany or France saw <code>1,234.56</code> where the rest of the report writes <code>1.234,56</code>. It affects the cells, the tooltips and the grand total, which all come from these two formatters.</li>
+  <li><strong>A distinct count bound as a measure was silently added up.</strong> <code>Count (Distinct)</code> in the field well is computed at the grain of every bound dimension, and a distinct count cannot be collapsed: a customer who buys in two regions sits in two combinations, and adding them counts that customer twice. The visual detected it as a plain count and summed it, producing an inflated total with nothing to show for it. It is now treated as an operation that cannot be read, which is the truth — there is no correct way to combine it — and the non-additive warning appears. Counting distinct values exactly is what the “Distinct count of” well is for: it takes the raw ID column and counts uniques per cell, which is right for any X/Y pair.</li>
+  </ul>
+  <ul>
+  <li><strong>Dragging a field into “Distinct count of (Pro)” without a licence did nothing, and said nothing.</strong> The option never appeared in the measure list, and the free-tier notice always read “Showing the first 3 dimensions and 2 measures” — which does not mention distinct counts at all. A field went into a well and the visual carried on as if it had not. The notice now names what was actually withheld, distinct counts included.</li>
+  </ul>
+  <ul>
+  <li><strong>"Edit interactions" was ignored.</strong> The report author can switch this visual's interactions off, and clicking a cell filtered the report anyway, against that decision. Selection now respects <code>hostCapabilities.allowInteractions</code>.</li>
   </ul>
   <h3 class="kind kind-changed">Changed</h3>
   <ul>
-    <li><strong>Aggregation, Number format and &ldquo;Count of rows&rdquo; were removed from the format
-      pane.</strong> The first two repeated a decision the field well and the model already take, in a
-      worse place. The third promised something this visual cannot know: the data mapping is categorical,
-      so each row it receives is a unique combination, not a row of your table. What is left in the card is
-      what nothing else gives you here: the percentage view and the totals, now set per measure.</li>
+  <li><strong>The per-measure settings no longer write to the report in reading view.</strong> Reading view has no format pane to keep in sync and nothing to learn: a report consumer switching measure should read what the author left, not have the visual persist properties into someone else's report on every change. Writing now happens only while editing; reading view looks the settings up and renders.</li>
   </ul>
-
+  <ul>
+  <li><strong>The Values card now names the measure it is editing.</strong> It reads “Values — Count of total_sales”. The card edits the measure selected in the visual, and with the format pane open that selector is behind it, so “which one is this applying to?” was a fair question every time the pane was opened.</li>
+  </ul>
+  <ul>
+  <li><strong>“Show value as” is now per measure.</strong> It was one global setting applied to every measure bound to the visual, so choosing % of row for revenue turned a count into a percentage too. How a number is presented changes with the measure, and the visual is built around switching between them. Each measure now keeps its own, and the card names the one it is editing.</li>
+  </ul>
+  <ul>
+  <li><strong>A Weights field well, so averages come out right.</strong> The native matrix gets averages right because it asks the engine at every level; it can, because its hierarchy is fixed in the field wells. Here X and Y are picked inside the visual, after the query has run, so the only thing left is to combine what arrived — and combining averages without weights makes a combination of ten thousand rows count the same as one of a single row. Bind a row count to Weights and the collapse becomes the weighted average, Σ(value × weight) / Σweight, which is the same number the native matrix shows. With the well bound the warning below no longer appears, because there is nothing left to warn about. The well is optional and takes one field; leave it empty and nothing changes.</li>
+  </ul>
+  <ul>
+  <li><strong>A warning when an average cannot be collapsed.</strong> <code>sum</code>, <code>min</code>, <code>max</code> and <code>count</code> all survive the second collapse the visual performs: partial sums add, a minimum of minimums is the minimum, and so on. An average does not. Power BI averages at the grain of every bound dimension, and combining those averages makes each combination count the same whether it holds one row or ten thousand. The weights are not in the dataView, so the visual cannot correct for it — only say so, which it now does while you edit. It stays quiet when the user picked Average themselves over a summed field, because the mean per combination is a legitimate question to ask.</li>
+  </ul>
+  <ul>
+  <li><strong>A warning when a measure is being collapsed in the visual.</strong> Because X and Y are chosen inside the visual, Power BI cannot aggregate to that pair: it aggregates at the grain of every bound dimension and the visual combines the rest. That is only valid for an additive measure. A distinct count, a ratio or a percentage cannot be collapsed correctly by any aggregation — adding two percentages does not give a percentage, and averaging them ignores the weights. No setting fixes this, so the visual now says so while you edit, when the active measure is a DAX measure whose aggregation cannot be read and some cell really does hold more than one source row. Reading view stays clean.</li>
+  </ul>
+  <ul>
+  <li><strong>Bookmark support.</strong> The selected cells lived only in memory. Power BI persists the filter — a bookmark stores it and it survives a page change — but it recreates the visual, so the selection came back empty: the report stayed filtered while the matrix showed nothing selected and every cell at full opacity. The selection is now rebuilt from <code>jsonFilters</code>, so the two agree again.</li>
+  <li><strong>Spanish in the format pane.</strong> <code>stringResources</code> was declared as an empty array and no localization manager was created, so <code>displayNameKey</code> did nothing: the pane was English whatever the report's language. Cards, settings, descriptions and dropdown options are now translated, with the dropdown options handled separately because the formatting-model utility has no key mechanism for enum members.</li>
+  </ul>
   <h2 id="v1.0.1.0">1.0.1.0 <span class="date">2026-09-15</span></h2>
   <h3 class="kind kind-fixed">Fixed</h3>
   <ul>

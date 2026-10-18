@@ -121,5 +121,22 @@
   "Visual_ValueFont": "Schriftart der Werte",
   "Visual_ValueSize": "Größe der Werte",
   "Visual_Values": "Werte",
-  "Visual_Values_Desc": "Absolut oder Prozent wählen Sie im Visual selbst, mit der Liste „Anzeigen als“ neben Wert, und jedes Measure merkt sich seine Wahl."
+  "Visual_Values_Desc": "Absolut oder Prozent wählen Sie im Visual selbst, mit der Liste „Anzeigen als“ neben Wert, und jedes Measure merkt sich seine Wahl.",
+  "Landing_Tagline": "Kreuzen Sie zwei beliebige Dimensionen und sehen Sie, wo sich der Wert konzentriert.",
+  "Landing_TaglineShort": "Sehen Sie, wo sich der Wert konzentriert.",
+  "Landing_Start": "In 3 Schritten starten",
+  "Landing_Step1": "zwei oder mehr Spalten: Region, Produkt, Monat",
+  "Landing_Step1Short": "zwei oder mehr Spalten",
+  "Landing_Step2": "der Wert für die Farbe, z. B. Umsatz",
+  "Landing_Step2Short": "der Wert für die Farbe",
+  "Landing_Step3": "Wählen Sie die Zeilen- und Spaltendimensionen im Seitenbereich",
+  "Landing_Step3Short": "Zeilen und Spalten im Seitenbereich wählen",
+  "Landing_Help": "Hilfe",
+  "Landing_Guide": "Anleitung",
+  "Landing_GuideSub": "Supportseite",
+  "Landing_Video": "Video",
+  "Landing_Product": "Produktseite",
+  "Landing_Pro": "Bis zu 10 Dimensionen und 5 Measures, eindeutige Anzahlen, Summen und Zeilengruppen. 30 Tage kostenlos testen auf AppSource.",
+  "Landing_ProShort": "10 Dimensionen, 5 Measures, eindeutige Anzahlen, Summen. 30 Tage Test.",
+  "Landing_Small": "Fügen Sie {dims} (2 oder mehr) und {meas} hinzu."
 }

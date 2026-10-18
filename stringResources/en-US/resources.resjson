@@ -121,5 +121,22 @@
   "Visual_ValueFont": "Value font",
   "Visual_ValueSize": "Value size",
   "Visual_Values": "Values",
-  "Visual_Values_Desc": "Absolute or percentage is chosen in the visual itself, with the Show as dropdown next to Value, and each measure remembers its own."
+  "Visual_Values_Desc": "Absolute or percentage is chosen in the visual itself, with the Show as dropdown next to Value, and each measure remembers its own.",
+  "Landing_Tagline": "Cross any two dimensions and see where the value concentrates.",
+  "Landing_TaglineShort": "See where the value concentrates.",
+  "Landing_Start": "Start in 3 steps",
+  "Landing_Step1": "two or more columns: region, product, month",
+  "Landing_Step1Short": "two or more columns",
+  "Landing_Step2": "the value to colour, such as sales",
+  "Landing_Step2Short": "the value to colour",
+  "Landing_Step3": "Pick the row and column dimensions in the side panel",
+  "Landing_Step3Short": "Pick rows and columns in the side panel",
+  "Landing_Help": "Help",
+  "Landing_Guide": "Guide",
+  "Landing_GuideSub": "support page",
+  "Landing_Video": "Video",
+  "Landing_Product": "Product page",
+  "Landing_Pro": "Up to 10 dimensions and 5 measures, distinct counts, totals and row groups. 30-day free trial on AppSource.",
+  "Landing_ProShort": "10 dimensions, 5 measures, distinct counts, totals. 30-day trial.",
+  "Landing_Small": "Add {dims} (2 or more) and {meas}."
 }

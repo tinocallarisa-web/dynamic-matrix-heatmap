@@ -1,4 +1,4 @@
-# Dynamic Matrix Heatmap — Tips & Hints (v1.2.0.0)
+# Dynamic Matrix Heatmap — Tips & Hints (v1.2.0.1)
 
 A pivot table with a heatmap that **the reader turns**: rows, columns, the value and how it is shown are
 chosen inside the visual. This page is the short version of everything worth knowing.

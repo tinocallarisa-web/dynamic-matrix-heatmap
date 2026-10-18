@@ -1,4 +1,4 @@
-# AppSource Listing — Dynamic Matrix Heatmap 1.2.0.0
+# AppSource Listing — Dynamic Matrix Heatmap 1.2.0.1
 
 Copy ready to paste into Partner Center, English only. **The marketplace description is the
 documentation most people read** — update it on every release.
@@ -7,7 +7,12 @@ Limits measured in Partner Center: *Search results summary* 100 characters, *Des
 characters (truncated silently), *Certification notes* 2,500 **counted with CRLF** and **cleared on
 every resubmission**.
 
-**1.2.0.0 changes the description**, because it changes what the buyer gets: the matrix becomes a
+**1.2.0.1 does not change the description.** It adds a start screen, fixes the panel language in
+Desktop and accepts a new plan: the original plan was published at 399 USD by mistake and the price of a
+published plan cannot be edited, so a new plan replaces it (see Plan below). Only the plans and the
+certification notes are pasted again.
+
+**1.2.0.0 changed the description**, because it changes what the buyer gets: the matrix becomes a
 pivot table (Show as in the visual, row groups with subtotals, sorting, Others), and Detail (rows)
 replaces the Distinct count of and Weights wells.
 
@@ -154,13 +159,27 @@ know it (Detail (rows) and exact Count (Distinct)), so it no longer earns one of
 
 | Field | Value |
 |---|---|
-| Plan ID | `dynamic-matrix-heatmap-tcviz` — matched as the full Service ID or as the Plan ID on its own |
+| Plan ID | **`dynamic-matrix-heatmap-pro`** (new in 1.2.0.1, exactly this) |
+| Price | 3.99 USD per user per month, 39.99 USD per user per year, 1-month free trial |
 | Plan name | Dynamic Matrix Heatmap Pro |
 | Plan description | 10 dimensions and 5 measures, Show as (% of row, column or total), totals, row groups with subtotals, order by similarity and distinct counts of Detail fields. |
 
+The original plan `dynamic-matrix-heatmap-tcviz` (399 USD / 2,999 USD by mistake) is set to **stop selling**.
+The code accepts both IDs, and any other paid plan of this offer whose ID does not contain "free".
+
 ---
 
-## What must be pasted by hand in Partner Center
+## What must be pasted by hand in Partner Center — 1.2.0.1
+
+1. **New plan** `dynamic-matrix-heatmap-pro` as in the table above, in the same submission as the package.
+2. **Old plan** `dynamic-matrix-heatmap-tcviz`: stop selling.
+3. **Package** `_releases/dynamicMatrixHeatmap790912782D2A48CE80E680D64C793458.1.2.0.1.pbiviz`.
+4. **Sample .pbix** saved with the 1.2.0.1 package and no `_test` visual (rejection 1180.2.3 on Word Cloud).
+5. **Certification notes** — `docs/CERTIFICATION-NOTES-SHORT.txt`. Cleared on every resubmission.
+
+Description, summary, keywords, screenshots and video stay as in 1.2.0.0.
+
+## What was pasted by hand for 1.2.0.0
 
 Editing this file changes nothing in the offer. For 1.2.0.0:
 

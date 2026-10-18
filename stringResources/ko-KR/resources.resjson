@@ -121,5 +121,22 @@
   "Visual_ValueFont": "값 글꼴",
   "Visual_ValueSize": "값 크기",
   "Visual_Values": "값",
-  "Visual_Values_Desc": "절대값 또는 백분율은 시각적 개체의 [값] 옆 [표시 형식] 목록에서 고르며, 각 측정값이 선택을 기억합니다."
+  "Visual_Values_Desc": "절대값 또는 백분율은 시각적 개체의 [값] 옆 [표시 형식] 목록에서 고르며, 각 측정값이 선택을 기억합니다.",
+  "Landing_Tagline": "임의의 두 차원을 교차하여 값이 집중되는 곳을 확인하세요.",
+  "Landing_TaglineShort": "값이 집중되는 곳을 확인하세요.",
+  "Landing_Start": "3단계로 시작",
+  "Landing_Step1": "두 개 이상의 열: 지역, 제품, 월",
+  "Landing_Step1Short": "두 개 이상의 열",
+  "Landing_Step2": "색으로 표시할 값(예: 매출)",
+  "Landing_Step2Short": "색으로 표시할 값",
+  "Landing_Step3": "측면 패널에서 행과 열 차원을 선택하세요",
+  "Landing_Step3Short": "측면 패널에서 행과 열 선택",
+  "Landing_Help": "도움말",
+  "Landing_Guide": "가이드",
+  "Landing_GuideSub": "지원 페이지",
+  "Landing_Video": "동영상",
+  "Landing_Product": "제품 페이지",
+  "Landing_Pro": "최대 10개 차원과 5개 측정값, 고유 개수, 합계 및 행 그룹. AppSource에서 30일 무료 평가판.",
+  "Landing_ProShort": "10개 차원, 5개 측정값, 고유 개수, 합계. 30일 평가판.",
+  "Landing_Small": "{dims}(2개 이상)와 {meas}을(를) 추가하세요."
 }

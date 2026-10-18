@@ -121,5 +121,22 @@
   "Visual_ValueFont": "值字体",
   "Visual_ValueSize": "值字号",
   "Visual_Values": "值",
-  "Visual_Values_Desc": "绝对值还是百分比在视觉对象中“值”旁边的“显示为”列表里选择，每个度量值都会记住自己的选择。"
+  "Visual_Values_Desc": "绝对值还是百分比在视觉对象中“值”旁边的“显示为”列表里选择，每个度量值都会记住自己的选择。",
+  "Landing_Tagline": "交叉任意两个维度，查看数值集中在哪里。",
+  "Landing_TaglineShort": "查看数值集中在哪里。",
+  "Landing_Start": "3 步开始",
+  "Landing_Step1": "两列或更多：区域、产品、月份",
+  "Landing_Step1Short": "两列或更多",
+  "Landing_Step2": "用于着色的值，例如销售额",
+  "Landing_Step2Short": "用于着色的值",
+  "Landing_Step3": "在侧面板中选择行和列的维度",
+  "Landing_Step3Short": "在侧面板中选择行和列",
+  "Landing_Help": "帮助",
+  "Landing_Guide": "指南",
+  "Landing_GuideSub": "支持页面",
+  "Landing_Video": "视频",
+  "Landing_Product": "产品页面",
+  "Landing_Pro": "最多 10 个维度和 5 个度量值、非重复计数、总计和行分组。在 AppSource 上免费试用 30 天。",
+  "Landing_ProShort": "10 个维度、5 个度量值、非重复计数、总计。试用 30 天。",
+  "Landing_Small": "添加 {dims}（2 个或更多）和 {meas}。"
 }
