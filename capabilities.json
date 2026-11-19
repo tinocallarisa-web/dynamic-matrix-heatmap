@@ -79,6 +79,13 @@
           "type": {
             "filter": true
           }
+        },
+        "formatString": {
+          "type": {
+            "formatting": {
+              "formatString": true
+            }
+          }
         }
       }
     },
@@ -113,6 +120,192 @@
           "displayName": "Show totals (Pro)",
           "type": {
             "bool": true
+          }
+        }
+      }
+    },
+    "ratios": {
+      "displayName": "Ratios",
+      "displayNameKey": "Visual_Ratios",
+      "properties": {
+        "ratio1Num": {
+          "displayName": "Ratio 1: numerator",
+          "displayNameKey": "Visual_Ratio1Num",
+          "type": {
+            "enumeration": [
+              {
+                "value": "0",
+                "displayName": "(none)",
+                "displayNameKey": "Visual_Item_ratioMeasure_0"
+              },
+              {
+                "value": "1",
+                "displayName": "Measure 1",
+                "displayNameKey": "Visual_Item_ratioMeasure_1"
+              },
+              {
+                "value": "2",
+                "displayName": "Measure 2",
+                "displayNameKey": "Visual_Item_ratioMeasure_2"
+              },
+              {
+                "value": "3",
+                "displayName": "Measure 3",
+                "displayNameKey": "Visual_Item_ratioMeasure_3"
+              },
+              {
+                "value": "4",
+                "displayName": "Measure 4",
+                "displayNameKey": "Visual_Item_ratioMeasure_4"
+              },
+              {
+                "value": "5",
+                "displayName": "Measure 5",
+                "displayNameKey": "Visual_Item_ratioMeasure_5"
+              }
+            ]
+          }
+        },
+        "ratio1Den": {
+          "displayName": "Ratio 1: denominator",
+          "displayNameKey": "Visual_Ratio1Den",
+          "type": {
+            "enumeration": [
+              {
+                "value": "0",
+                "displayName": "(none)",
+                "displayNameKey": "Visual_Item_ratioMeasure_0"
+              },
+              {
+                "value": "1",
+                "displayName": "Measure 1",
+                "displayNameKey": "Visual_Item_ratioMeasure_1"
+              },
+              {
+                "value": "2",
+                "displayName": "Measure 2",
+                "displayNameKey": "Visual_Item_ratioMeasure_2"
+              },
+              {
+                "value": "3",
+                "displayName": "Measure 3",
+                "displayNameKey": "Visual_Item_ratioMeasure_3"
+              },
+              {
+                "value": "4",
+                "displayName": "Measure 4",
+                "displayNameKey": "Visual_Item_ratioMeasure_4"
+              },
+              {
+                "value": "5",
+                "displayName": "Measure 5",
+                "displayNameKey": "Visual_Item_ratioMeasure_5"
+              }
+            ]
+          }
+        },
+        "ratio1Name": {
+          "displayName": "Ratio 1: name",
+          "displayNameKey": "Visual_Ratio1Name",
+          "type": {
+            "text": true
+          }
+        },
+        "ratio1Format": {
+          "displayName": "Ratio 1: format",
+          "displayNameKey": "Visual_Ratio1Format",
+          "type": {
+            "text": true
+          }
+        },
+        "ratio2Num": {
+          "displayName": "Ratio 2: numerator",
+          "displayNameKey": "Visual_Ratio2Num",
+          "type": {
+            "enumeration": [
+              {
+                "value": "0",
+                "displayName": "(none)",
+                "displayNameKey": "Visual_Item_ratioMeasure_0"
+              },
+              {
+                "value": "1",
+                "displayName": "Measure 1",
+                "displayNameKey": "Visual_Item_ratioMeasure_1"
+              },
+              {
+                "value": "2",
+                "displayName": "Measure 2",
+                "displayNameKey": "Visual_Item_ratioMeasure_2"
+              },
+              {
+                "value": "3",
+                "displayName": "Measure 3",
+                "displayNameKey": "Visual_Item_ratioMeasure_3"
+              },
+              {
+                "value": "4",
+                "displayName": "Measure 4",
+                "displayNameKey": "Visual_Item_ratioMeasure_4"
+              },
+              {
+                "value": "5",
+                "displayName": "Measure 5",
+                "displayNameKey": "Visual_Item_ratioMeasure_5"
+              }
+            ]
+          }
+        },
+        "ratio2Den": {
+          "displayName": "Ratio 2: denominator",
+          "displayNameKey": "Visual_Ratio2Den",
+          "type": {
+            "enumeration": [
+              {
+                "value": "0",
+                "displayName": "(none)",
+                "displayNameKey": "Visual_Item_ratioMeasure_0"
+              },
+              {
+                "value": "1",
+                "displayName": "Measure 1",
+                "displayNameKey": "Visual_Item_ratioMeasure_1"
+              },
+              {
+                "value": "2",
+                "displayName": "Measure 2",
+                "displayNameKey": "Visual_Item_ratioMeasure_2"
+              },
+              {
+                "value": "3",
+                "displayName": "Measure 3",
+                "displayNameKey": "Visual_Item_ratioMeasure_3"
+              },
+              {
+                "value": "4",
+                "displayName": "Measure 4",
+                "displayNameKey": "Visual_Item_ratioMeasure_4"
+              },
+              {
+                "value": "5",
+                "displayName": "Measure 5",
+                "displayNameKey": "Visual_Item_ratioMeasure_5"
+              }
+            ]
+          }
+        },
+        "ratio2Name": {
+          "displayName": "Ratio 2: name",
+          "displayNameKey": "Visual_Ratio2Name",
+          "type": {
+            "text": true
+          }
+        },
+        "ratio2Format": {
+          "displayName": "Ratio 2: format",
+          "displayNameKey": "Visual_Ratio2Format",
+          "type": {
+            "text": true
           }
         }
       }
@@ -724,6 +917,55 @@
           "displayNameKey": "Visual_ClusterCols",
           "type": {
             "bool": true
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "displayName": "Accessibility",
+      "displayNameKey": "Obj_accessibility",
+      "properties": {
+        "highContrast": {
+          "displayName": "High contrast",
+          "displayNameKey": "Prop_accessibility_highContrast",
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (Windows setting)",
+                "displayNameKey": "Enum_hc_auto"
+              },
+              {
+                "value": "on",
+                "displayName": "On",
+                "displayNameKey": "Enum_hc_on"
+              }
+            ]
+          }
+        },
+        "focusColor": {
+          "displayName": "Focus color",
+          "displayNameKey": "Prop_accessibility_focusColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "focusWidth": {
+          "displayName": "Focus width",
+          "displayNameKey": "Prop_accessibility_focusWidth",
+          "type": {
+            "numeric": true
+          }
+        },
+        "minTextSize": {
+          "displayName": "Minimum text size",
+          "displayNameKey": "Prop_accessibility_minTextSize",
+          "type": {
+            "numeric": true
           }
         }
       }

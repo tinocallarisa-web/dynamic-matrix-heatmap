@@ -21,3 +21,7 @@ _releases/
 
 # Modelos de prueba: se quedan en local (el repo es público)
 *.pbix
+
+# Simulador (1.3)
+tools/simulador/capturas/
+tools/simulador/__pycache__/

@@ -11,6 +11,7 @@ export default [
             ".vscode/**",
             ".tmp/**",
             "build-test.js",
+            "scripts/**",          // herramientas Node de documentación (changelog): no van en el paquete
             "webpack.statistics*.html"
         ],
     },

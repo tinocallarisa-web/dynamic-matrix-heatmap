@@ -330,26 +330,72 @@ class LayoutCardSettings extends FormattingSettingsCard {
 }
 
 /**
+ * Ratios (1.3, gratis): un cociente de dos medidas aditivas, calculado en cada celda y en los totales como
+ * suma del numerador ÷ suma del denominador. Es lo único exacto a cualquier nivel: re-agregar un margen % ya
+ * calculado (sumarlo o promediarlo) da un número falso. Gratis porque corrige un dato, no añade una lectura.
+ * Los desplegables guardan la POSICIÓN de la medida en el pozo (1 a 5); el nombre se pone al dibujar el panel.
+ */
+const RATIO_ITEMS = [0, 1, 2, 3, 4, 5].map(i => ({ value: String(i), displayName: i === 0 ? "(none)" : "Measure " + i }));
+class RatiosCardSettings extends FormattingSettingsCard {
+    ratio1Num = new formattingSettings.ItemDropdown({ name: "ratio1Num", displayName: "Ratio 1: numerator", displayNameKey: "Visual_Ratio1Num", items: RATIO_ITEMS, value: RATIO_ITEMS[0] });
+    ratio1Den = new formattingSettings.ItemDropdown({ name: "ratio1Den", displayName: "Ratio 1: denominator", displayNameKey: "Visual_Ratio1Den", items: RATIO_ITEMS, value: RATIO_ITEMS[0] });
+    ratio1Name = new formattingSettings.TextInput({ name: "ratio1Name", displayName: "Ratio 1: name", displayNameKey: "Visual_Ratio1Name", value: "", placeholder: "" });
+    ratio1Format = new formattingSettings.TextInput({ name: "ratio1Format", displayName: "Ratio 1: format", displayNameKey: "Visual_Ratio1Format", value: "0.0%", placeholder: "0.0%" });
+    ratio2Num = new formattingSettings.ItemDropdown({ name: "ratio2Num", displayName: "Ratio 2: numerator", displayNameKey: "Visual_Ratio2Num", items: RATIO_ITEMS, value: RATIO_ITEMS[0] });
+    ratio2Den = new formattingSettings.ItemDropdown({ name: "ratio2Den", displayName: "Ratio 2: denominator", displayNameKey: "Visual_Ratio2Den", items: RATIO_ITEMS, value: RATIO_ITEMS[0] });
+    ratio2Name = new formattingSettings.TextInput({ name: "ratio2Name", displayName: "Ratio 2: name", displayNameKey: "Visual_Ratio2Name", value: "", placeholder: "" });
+    ratio2Format = new formattingSettings.TextInput({ name: "ratio2Format", displayName: "Ratio 2: format", displayNameKey: "Visual_Ratio2Format", value: "0.0%", placeholder: "0.0%" });
+
+    name: string = "ratios";
+    displayName: string = "Ratios";
+    displayNameKey: string = "Visual_Ratios";
+    description: string = "A margin %, a price per unit or a conversion rate cannot be added up. Build it here from two additive measures: each cell divides their sums, so cells and totals are exact.";
+    descriptionKey: string = "Visual_Ratios_Desc";
+    slices: Array<FormattingSettingsSlice> = [this.ratio1Num, this.ratio1Den, this.ratio1Name, this.ratio1Format,
+        this.ratio2Num, this.ratio2Den, this.ratio2Name, this.ratio2Format];
+}
+
+/**
+ * Accesibilidad (1.3): la misma tarjeta que el resto de la cartera. Gratis.
+ */
+const HC_ITEMS = [{ value: "auto", displayName: "Automatic (Windows setting)" }, { value: "on", displayName: "On" }];
+class AccessibilityCardSettings extends FormattingSettingsCard {
+    highContrast = new formattingSettings.ItemDropdown({ name: "highContrast", displayName: "High contrast", displayNameKey: "Prop_accessibility_highContrast", items: HC_ITEMS, value: HC_ITEMS[0] });
+    focusColor = new formattingSettings.ColorPicker({ name: "focusColor", displayName: "Focus color", displayNameKey: "Prop_accessibility_focusColor", value: { value: "#1F4E80" } });
+    focusWidth = new formattingSettings.NumUpDown({ name: "focusWidth", displayName: "Focus width", displayNameKey: "Prop_accessibility_focusWidth", value: 2 });
+    minTextSize = new formattingSettings.NumUpDown({ name: "minTextSize", displayName: "Minimum text size", displayNameKey: "Prop_accessibility_minTextSize", value: 6 });
+
+    name: string = "accessibility";
+    displayName: string = "Accessibility";
+    displayNameKey: string = "Obj_accessibility";
+    slices: Array<FormattingSettingsSlice> = [this.highContrast, this.focusColor, this.focusWidth, this.minTextSize];
+}
+
+/**
  * Visual settings model
  */
 export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     styleCard = new StyleCardSettings();
     valuesCard = new ValuesCardSettings();
+    ratiosCard = new RatiosCardSettings();
     heatmapCard = new HeatmapCardSettings();
     rulesCard = new RulesCardSettings();
     axesCard = new AxesCardSettings();
     emptyCellsCard = new EmptyCellsCardSettings();
     textCard = new TextCardSettings();
     layoutCard = new LayoutCardSettings();
+    accessibilityCard = new AccessibilityCardSettings();
 
     cards = [
         this.styleCard,
         this.valuesCard,
+        this.ratiosCard,
         this.heatmapCard,
         this.rulesCard,
         this.axesCard,
         this.emptyCellsCard,
         this.textCard,
-        this.layoutCard
+        this.layoutCard,
+        this.accessibilityCard
     ];
 }

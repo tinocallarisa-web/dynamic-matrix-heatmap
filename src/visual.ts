@@ -22,6 +22,7 @@ import IVisualLicenseManager = powerbi.extensibility.IVisualLicenseManager;
 
 import { VisualFormattingSettingsModel } from "./settings";
 import { STRINGS } from "./strings";
+import { createProWatermark, renderProWatermark } from "./comun/watermark";
 import { LANDING_ICON } from "./landingIcon";
 import {
     HtmlSubSelectableClass, HtmlSubSelectionHelper, SubSelectableDisplayNameAttribute,
@@ -179,8 +180,12 @@ interface ValueOption {
     /** "m:<i>" medida, "d:<i>" recuento distinto de un campo de Detalle (filas) */
     key: string;
     label: string;
-    kind: "measure" | "distinct";
+    kind: "measure" | "distinct" | "ratio";
     index: number;
+    /** Solo kind "ratio" (1.3): posiciones del numerador y del denominador, y su formato. */
+    num?: number;
+    den?: number;
+    fmt?: string;
     /** Columna cuyos valores distintos se cuentan (solo kind "distinct"). */
     col?: DataViewCategoryColumn;
     /**
@@ -339,18 +344,9 @@ export class Visual implements IVisual {
         this.scrollEl.className = "dmh-scroll";
         this.mainEl.appendChild(this.scrollEl);
 
-        // Marca de agua de la vista previa Pro: solo sobre funciones de pago usadas sin licencia
-        this.watermarkEl = document.createElement("div");
-        this.watermarkEl.className = "dmh-watermark";
-        this.watermarkEl.setAttribute("aria-hidden", "true");
-        this.watermarkEl.textContent = "Pro preview";
-        this.watermarkEl.style.cssText =
-            "position:absolute;left:0;top:0;right:0;bottom:0;display:none;align-items:center;" +
-            "justify-content:center;pointer-events:none;z-index:5;font:700 32px 'Segoe UI',sans-serif;" +
-            "color:#FFFFFF;opacity:0.55;transform:rotate(-20deg);" +
-            "text-shadow:0 0 2px rgba(51,51,51,0.85),0 1px 3px rgba(51,51,51,0.65);";
+        // Marca de agua de la vista previa Pro: la pieza común de la cartera (src/comun/watermark.ts, 1.3).
         this.target.style.position = "relative";
-        this.target.appendChild(this.watermarkEl);
+        this.watermarkEl = createProWatermark(this.target);
 
         // Formato sobre el lienzo: cabeceras, valores y barra de controles se formatean con un clic.
         this.subSelectionHelper = HtmlSubSelectionHelper.createHtmlSubselectionHelper({
@@ -408,12 +404,17 @@ export class Visual implements IVisual {
      */
     private renderFromDataView(dataView: powerbi.DataView): void {
         this.lastDataView = dataView;
-        this.readHighContrast();
 
         this.formattingSettings = this.formattingSettingsService.populateFormattingSettingsModel(
             VisualFormattingSettingsModel,
             dataView
         );
+        // Después de leer los ajustes (1.3): "Alto contraste: On" está en la tarjeta Accesibilidad.
+        this.readHighContrast();
+        // Foco de teclado: color y grosor de la tarjeta; en alto contraste, el color de selección del tema.
+        const acc = this.formattingSettings.accessibilityCard;
+        this.target.style.setProperty("--dmh-focus", this.isHighContrast ? this.hcSelected : (acc.focusColor.value?.value || "#1F4E80"));
+        this.target.style.setProperty("--dmh-focus-w", Math.min(6, Math.max(1, Number(acc.focusWidth.value) || 2)) + "px");
 
         this.applyTemplate(dataView?.metadata?.objects);
 
@@ -526,12 +527,23 @@ export class Visual implements IVisual {
             // Recuentos distintos (Pro) de los campos de Detalle (filas): se cuentan sobre los valores
             // que llegan, así que son exactos para cualquier par X/Y.
             const valueOptions: ValueOption[] = [];
+            this.measureNames = measures.map(m => m.name);
             const vistos: Record<string, number> = {};
             measures.forEach((m, i) => {
                 const q = m.column.source?.queryName || m.name;
                 vistos[q] = (vistos[q] || 0) + 1;
                 valueOptions.push({ key: "m:" + i, label: m.name, kind: "measure", index: i, settingsKey: q + "#" + vistos[q] });
             });
+            // Ratios (1.3, gratis): suma del numerador ÷ suma del denominador en cada celda y en los totales.
+            const rc = this.formattingSettings.ratiosCard;
+            ([[rc.ratio1Num, rc.ratio1Den, rc.ratio1Name, rc.ratio1Format], [rc.ratio2Num, rc.ratio2Den, rc.ratio2Name, rc.ratio2Format]] as any[])
+                .forEach(([n, d, nm, fm], r) => {
+                    const ni = Number(n.value?.value ?? 0) - 1, di = Number(d.value?.value ?? 0) - 1;
+                    if (ni < 0 || di < 0 || ni === di || ni >= measures.length || di >= measures.length) { return; }
+                    const name = String(nm.value || "").trim() || `${measures[ni].name} ÷ ${measures[di].name}`;
+                    valueOptions.push({ key: "r:" + (r + 1), label: name, kind: "ratio", index: ni, num: ni, den: di,
+                        fmt: String(fm.value || "").trim() || "0.0%", settingsKey: "ratio:" + (r + 1) });
+                });
             if (pro) {
                 const pref = this.texto("Visual_DistinctPrefix", "Distinct");
                 // Solo de lo que el autor puso en Detalle (filas): una opción por dimensión llenaba el
@@ -615,7 +627,7 @@ export class Visual implements IVisual {
                 this.attemptedPro = this.attemptedPro.concat(["percentage values"]);
                 this.updateWatermark();
             }
-            const highlightSource = activeValue.kind === "measure"
+            const highlightSource = activeValue.kind === "measure" || activeValue.kind === "ratio"
                 ? (measures[activeValue.index].column.highlights || null)
                 : (measures.length > 0 ? (measures[0].column.highlights || null) : null);
 
@@ -670,7 +682,7 @@ export class Visual implements IVisual {
             toggle.style.color = fg;
             // Sigue el formato de los controles, como el resto del panel.
             toggle.style.fontFamily = text.controlsFontFamily.value;
-            toggle.style.fontSize = text.controlsFontSize.value + "px";
+            toggle.style.fontSize = this.fsz(text.controlsFontSize.value) + "px";
             toggle.textContent = abierto ? "⚙ " + this.texto("Visual_Ctl_Title", "View") + "  «" : "⚙";
             const etiqueta = abierto ? this.texto("Visual_Ctl_Hide", "Hide controls") : this.texto("Visual_Ctl_Show", "Show controls");
             toggle.title = etiqueta;
@@ -700,14 +712,14 @@ export class Visual implements IVisual {
             const span = document.createElement("span");
             span.textContent = labelText;
             span.style.fontFamily = text.controlsFontFamily.value;
-            span.style.fontSize = text.controlsFontSize.value + "px";
+            span.style.fontSize = this.fsz(text.controlsFontSize.value) + "px";
             span.style.color = this.isHighContrast ? this.hcForeground : text.controlsFontColor.value.value;
             wrap.appendChild(span);
             const select = document.createElement("select");
             select.tabIndex = 0;
             // El valor elegido también sigue la fuente de los controles, no solo la etiqueta.
             select.style.fontFamily = text.controlsFontFamily.value;
-            select.style.fontSize = text.controlsFontSize.value + "px";
+            select.style.fontSize = this.fsz(text.controlsFontSize.value) + "px";
             select.setAttribute("aria-label", labelText);
             wrap.appendChild(select);
             this.controlsEl.appendChild(wrap);
@@ -754,7 +766,7 @@ export class Visual implements IVisual {
             const span = document.createElement("span");
             span.textContent = this.texto("Visual_Ctl_Totals", "Totals");
             span.style.fontFamily = text.controlsFontFamily.value;
-            span.style.fontSize = text.controlsFontSize.value + "px";
+            span.style.fontSize = this.fsz(text.controlsFontSize.value) + "px";
             span.style.color = this.isHighContrast ? this.hcForeground : text.controlsFontColor.value.value;
             box.addEventListener("change", () => {
                 this.totalsOn = box.checked;
@@ -811,8 +823,11 @@ export class Visual implements IVisual {
         if (this.modeSelect && activa) {
             const ms = this.modeSelect;
             clearElement(ms);
-            const actual = this.resolveValueSettings(activa).mode;
-            for (const m of ["absolute", "pctRow", "pctCol", "pctTotal"]) {
+            // Un Ratio se muestra siempre tal cual (un % de fila de un cociente no significa nada): solo "Absolute".
+            const esRatio = activa.kind === "ratio";
+            ms.disabled = esRatio;
+            const actual = esRatio ? "absolute" : this.resolveValueSettings(activa).mode;
+            for (const m of (esRatio ? ["absolute"] : ["absolute", "pctRow", "pctCol", "pctTotal"])) {
                 const opt = document.createElement("option");
                 opt.value = m;
                 opt.textContent = m === "absolute" ? this.texto("Visual_Item_absolute", "Absolute") : this.displayModeLabel(m);
@@ -889,6 +904,12 @@ export class Visual implements IVisual {
     private readHighContrast(): void {
         const palette = this.host.colorPalette;
         this.isHighContrast = !!(palette && palette.isHighContrast);
+        // Accesibilidad (1.3): "On" fuerza el alto contraste sin el tema de Windows, negro sobre blanco.
+        if (!this.isHighContrast && String(this.formattingSettings?.accessibilityCard?.highContrast?.value?.value) === "on") {
+            this.isHighContrast = true;
+            this.hcForeground = "#000000"; this.hcBackground = "#FFFFFF"; this.hcSelected = "#000000";
+            return;
+        }
         if (!this.isHighContrast) { return; }
         this.hcForeground = (palette.foreground && palette.foreground.value) || "#000000";
         this.hcBackground = (palette.background && palette.background.value) || "#FFFFFF";
@@ -901,6 +922,23 @@ export class Visual implements IVisual {
 
     /** Modo edicion (ViewMode: View=0, Edit=1, InFocusEdit=2). Sin viewMode se trata como lectura. */
     /** Texto localizado con respaldo: si falta el recurso, se usa el ingles, nunca la clave. */
+    /** Tamaño de texto con el mínimo de la tarjeta Accesibilidad (1.3). */
+    private fsz(px: number): number {
+        const min = Math.min(24, Math.max(6, Number(this.formattingSettings?.accessibilityCard?.minTextSize?.value) || 6));
+        return Math.max(min, Number(px) || min);
+    }
+
+    /** Cadena de formato de una medida: la dinámica común a todas sus filas, si la hay (1.3); si no, la de la columna. */
+    private colFormat(column: DataViewValueColumn): string | undefined {
+        const objs = (column as any)?.objects as any[] | undefined;
+        if (objs?.length) {
+            const set = new Set<string>();
+            for (const o of objs) { const f = o?.general?.formatString; if (typeof f === "string" && f) { set.add(f); } }
+            if (set.size === 1) { return Array.from(set)[0]; }
+        }
+        return column?.source?.format;
+    }
+
     private texto(clave: string, respaldo: string): string {
         // Primero la tabla del bundle (src/strings.ts): Desktop solo traduce con getDisplayName las
         // claves declaradas en capabilities.json, y los textos propios del visual no lo estan.
@@ -941,12 +979,11 @@ export class Visual implements IVisual {
 
     private updateWatermark(): void {
         const show = this.isPreview() && this.attemptedPro.length > 0;
-        this.watermarkEl.style.display = show ? "flex" : "none";
-        if (!show) { return; }
-        // El tamaño sigue al ancho del visual: si no, se pierde en un visual grande.
-        const width = this.target.clientWidth || 0;
-        const size = Math.max(20, Math.min(72, Math.round(width * 0.09)));
-        this.watermarkEl.style.fontSize = `${size}px`;
+        renderProWatermark(this.watermarkEl as HTMLDivElement, show ? {
+            width: this.target.clientWidth || 0, height: this.target.clientHeight || 0,
+            title: this.texto("UI_ProPreview", "Pro preview"), features: this.attemptedPro,
+            highContrast: this.isHighContrast ? { foreground: this.hcForeground, background: this.hcBackground } : null,
+        } : null);
     }
 
     /** Pide la licencia una vez, fuera del camino critico. Si no resuelve, se queda en Free. */
@@ -1131,8 +1168,22 @@ export class Visual implements IVisual {
         // devolvia el numero de filas, que es cuantos grupos hay y no cuantas cosas hay dentro:
         // con cinco dimensiones enlazadas y dos elegidas, 52 en vez de 4.908.
 
+        const ratioNum = activeValue.kind === "ratio" ? measures[activeValue.num].column.values : null;
+        const ratioDen = activeValue.kind === "ratio" ? measures[activeValue.den].column.values : null;
         const evaluate = (indices: number[]): number | null => {
             if (!indices || indices.length === 0) { return null; }
+
+            // Ratio (1.3): se suman numerador y denominador por separado y se dividen al final. Así la celda, la
+            // fila, la columna y el total general son el cociente correcto de su grupo, no una suma de cocientes.
+            if (ratioNum && ratioDen) {
+                let sn = 0, sd = 0, alguno = false;
+                for (const i of indices) {
+                    const n = ratioNum[i] as number, d = ratioDen[i] as number;
+                    if (typeof n === "number" && !isNaN(n)) { sn += n; alguno = true; }
+                    if (typeof d === "number" && !isNaN(d)) { sd += d; }
+                }
+                return alguno && sd !== 0 ? sn / sd : null;
+            }
 
             // Distinct count: computed from the raw column, so it is exact at ANY X/Y projection
             // and never double-counts entities that appear in several dimension combinations.
@@ -1300,7 +1351,7 @@ export class Visual implements IVisual {
         const detectada = activeValue.kind === "measure"
             ? this.detectNativeAggregation(measures[activeValue.index].column)
             : "sum";
-        const esDax = activeValue.kind === "measure" && detectada === null && !autoDistinct;
+        const esDax = activeValue.kind === "measure" && detectada === null && !autoDistinct;   // un Ratio nunca avisa: es exacto
         this.activeLabel = activeValue.label;
         // Promedio que puso Power BI, no el usuario: quien elige "Promedio" sobre un campo sumado
         // esta pidiendo la media por combinacion, que es una pregunta legitima.
@@ -1312,13 +1363,14 @@ export class Visual implements IVisual {
             if (promedioNativo) {
                 this.aggWarning = this.texto("Visual_Notice_AvgOfAvg", "This is an average of averages. Power BI averaged the field at the grain of every bound dimension, and those averages are combined here, so each combination counts the same whether it holds one row or ten thousand. The weights are not in the data the visual receives, so it cannot correct for them. Add an ID to Detail (rows) — the order, ticket or customer — and the visual computes the exact average.");
             } else if (esDax) {
-                this.aggWarning = this.texto("Visual_Notice_NonAdditive", "This measure is being collapsed in the visual: Power BI aggregated it at the grain of every bound dimension, and the rest is combined here. If the measure is not additive \u2014 a distinct count, a ratio, a percentage \u2014 the number may not be the one you expect. For a distinct count, put that column in Dimensions or Detail (rows) and it is counted exactly; otherwise bind only the dimensions you compare, or use an additive measure.");
+                this.aggWarning = this.texto("Visual_Notice_NonAdditive", "This measure is being collapsed in the visual: Power BI aggregated it at the grain of every bound dimension, and the rest is combined here. If the measure is not additive \u2014 a distinct count, a ratio, a percentage \u2014 the number may not be the one you expect. For a distinct count, put that column in Dimensions or Detail (rows) and it is counted exactly. For a ratio or a percentage, build it in Format → Ratios from two additive measures (for example Margin and Sales): every cell and total is then exact.");
             }
         }
 
         // ---- Display mode (absolute / % of row / column / grand total) --------------------------
         // Percentage modes are a Pro feature; the Free tier always shows absolute values.
-        const displayMode = this.isProActive()
+        // Un porcentaje de un cociente no significa nada: el Ratio se muestra siempre tal cual.
+        const displayMode = this.isProActive() && activeValue.kind !== "ratio"
             ? valueSettings.mode
             : "absolute";
         const isPct = displayMode !== "absolute";
@@ -1508,7 +1560,7 @@ export class Visual implements IVisual {
             // Sigue el formato de las cabeceras: es una de ellas.
             btn.style.cssText = "border:none;background:transparent;cursor:pointer;padding:0;font-weight:600";
             btn.style.fontFamily = text.labelFontFamily.value;
-            btn.style.fontSize = text.labelFontSize.value + "px";
+            btn.style.fontSize = this.fsz(text.labelFontSize.value) + "px";
             btn.style.color = this.isHighContrast ? this.hcForeground : text.labelColor.value.value;
             btn.setAttribute("aria-label", btn.textContent);
             this.subSelectable(btn, "labels", this.texto("Visual_Sub_Labels", "Axis labels"), powerbi.visuals.SubSelectionStylesType.Text);
@@ -1542,7 +1594,7 @@ export class Visual implements IVisual {
             th.addEventListener("keydown", (ev: KeyboardEvent) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); sortHere(); } });
             this.subSelectable(th, "labels", this.texto("Visual_Sub_Labels", "Axis labels"), powerbi.visuals.SubSelectionStylesType.Text);
             th.style.fontFamily = text.labelFontFamily.value;
-            th.style.fontSize = text.labelFontSize.value + "px";
+            th.style.fontSize = this.fsz(text.labelFontSize.value) + "px";
             th.style.color = this.isHighContrast ? this.hcForeground : text.labelColor.value.value;
             if (this.isHighContrast) {
                 th.style.backgroundColor = this.hcBackground;
@@ -1555,7 +1607,7 @@ export class Visual implements IVisual {
             th.className = "dmh-col-header dmh-total-header dmh-orient-" + orientation;
             th.textContent = this.texto("Visual_Total", "Total");
             th.style.fontFamily = text.labelFontFamily.value;
-            th.style.fontSize = text.labelFontSize.value + "px";
+            th.style.fontSize = this.fsz(text.labelFontSize.value) + "px";
             th.style.color = this.isHighContrast ? this.hcForeground : text.labelColor.value.value;
             if (this.isHighContrast) {
                 th.style.backgroundColor = this.hcBackground;
@@ -1572,7 +1624,7 @@ export class Visual implements IVisual {
         const styleHeader = (h: HTMLElement) => {
             this.subSelectable(h, "labels", this.texto("Visual_Sub_Labels", "Axis labels"), powerbi.visuals.SubSelectionStylesType.Text);
             h.style.fontFamily = text.labelFontFamily.value;
-            h.style.fontSize = text.labelFontSize.value + "px";
+            h.style.fontSize = this.fsz(text.labelFontSize.value) + "px";
             h.style.color = this.isHighContrast ? this.hcForeground : text.labelColor.value.value;
             if (this.isHighContrast) {
                 h.style.backgroundColor = this.hcBackground;
@@ -1602,7 +1654,7 @@ export class Visual implements IVisual {
             this.subSelectable(td, "cells", this.texto("Visual_Sub_Values", "Cell values"), powerbi.visuals.SubSelectionStylesType.Text);
             td.textContent = fmt.format(dv);
             td.style.fontFamily = text.valueFontFamily.value;
-            td.style.fontSize = text.valueFontSize.value + "px";
+            td.style.fontSize = this.fsz(text.valueFontSize.value) + "px";
 
             if (this.selectedCells.size > 0) {
                 const isSelected = this.cellSelected(xs, ys, gs);
@@ -1658,7 +1710,7 @@ export class Visual implements IVisual {
             td.className = "dmh-cell dmh-total-cell" + extraClass;
             td.textContent = value === null ? "" : this.formatTotal(value, grandTotal, displayMode, fmt, absFmt);
             td.style.fontFamily = text.valueFontFamily.value;
-            td.style.fontSize = text.valueFontSize.value + "px";
+            td.style.fontSize = this.fsz(text.valueFontSize.value) + "px";
             td.style.color = this.isHighContrast ? this.hcForeground : text.valueColor.value.value;
             tr.appendChild(td);
         };
@@ -1733,7 +1785,7 @@ export class Visual implements IVisual {
                     td.textContent = v === null ? "" : fmt.format(v);
                     td.style.fontWeight = "600";
                     td.style.fontFamily = text.valueFontFamily.value;
-                    td.style.fontSize = text.valueFontSize.value + "px";
+                    td.style.fontSize = this.fsz(text.valueFontSize.value) + "px";
                     if (this.isHighContrast || v === null) {
                         td.style.color = this.isHighContrast ? this.hcForeground : text.valueColor.value.value;
                         if (this.isHighContrast) { td.style.backgroundColor = this.hcBackground; td.style.borderColor = this.hcForeground; }
@@ -1795,7 +1847,7 @@ export class Visual implements IVisual {
             th.className = "dmh-row-header dmh-total-header";
             th.textContent = this.texto("Visual_Total", "Total");
             th.style.fontFamily = text.labelFontFamily.value;
-            th.style.fontSize = text.labelFontSize.value + "px";
+            th.style.fontSize = this.fsz(text.labelFontSize.value) + "px";
             th.style.color = this.isHighContrast ? this.hcForeground : text.labelColor.value.value;
             if (this.isHighContrast) {
                 th.style.backgroundColor = this.hcBackground;
@@ -1809,7 +1861,7 @@ export class Visual implements IVisual {
                 const colTotal = evaluate(colBucket.get(String(xv)) || []);
                 td.textContent = colTotal === null ? "" : this.formatTotal(colTotal, grandTotal, displayMode, fmt, absFmt);
                 td.style.fontFamily = text.valueFontFamily.value;
-                td.style.fontSize = text.valueFontSize.value + "px";
+                td.style.fontSize = this.fsz(text.valueFontSize.value) + "px";
                 td.style.color = text.valueColor.value.value;
                 tr.appendChild(td);
             });
@@ -1819,7 +1871,7 @@ export class Visual implements IVisual {
             // The grand total is always meaningful in absolute terms, whatever the display mode
             gt.textContent = grandTotal === null ? "" : absFmt.format(grandTotal);
             gt.style.fontFamily = text.valueFontFamily.value;
-            gt.style.fontSize = text.valueFontSize.value + "px";
+            gt.style.fontSize = this.fsz(text.valueFontSize.value) + "px";
             gt.style.color = text.valueColor.value.value;
             tr.appendChild(gt);
 
@@ -2491,10 +2543,12 @@ export class Visual implements IVisual {
 
     private resolveFormatString(activeValue: ValueOption, measures: MeasureInfo[], aggMode: string): string {
         if (activeValue.kind === "distinct") { return "#,0"; }
+        if (activeValue.kind === "ratio") { return activeValue.fmt || "0.0%"; }
         if (aggMode === "count") { return "#,0"; }
 
         const column = measures[activeValue.index].column;
-        const modelFormat = column.source && column.source.format;
+        // Formato dinámico (1.3): con general.formatString declarado, Power BI manda la cadena de cada fila.
+        const modelFormat = this.colFormat(column);
         if (!modelFormat) { return "#,0.##"; }
 
         const isPlainAggregate = /^(Sum|Avg|Average|Min|Minimum|Max|Maximum|Count|CountNonNull)\s*\(/i
@@ -2541,8 +2595,24 @@ export class Visual implements IVisual {
         });
     }
 
+    /** Nombres de las medidas del pozo, para los desplegables de Ratios (1.3). */
+    private measureNames: string[] = [];
+
+    private nameRatioItems(): void {
+        const rc: any = this.formattingSettings?.ratiosCard;
+        if (!rc) { return; }
+        const none = this.texto("Visual_Item_ratioMeasure_0", "(none)");
+        [rc.ratio1Num, rc.ratio1Den, rc.ratio2Num, rc.ratio2Den].forEach((sl: any) => {
+            sl.items = [0, 1, 2, 3, 4, 5].filter(i => i === 0 || i <= Math.max(1, this.measureNames.length))
+                .map(i => ({ value: String(i), displayName: i === 0 ? none : (this.measureNames[i - 1] || ("Measure " + i)) }));
+            const v = String(sl.value?.value ?? "0");
+            sl.value = sl.items.find((it: any) => it.value === v) || sl.items[0];
+        });
+    }
+
     public getFormattingModel(): powerbi.visuals.FormattingModel {
         this.localizeDropdownItems();
+        this.nameRatioItems();
         return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
     }
 }
