@@ -1,12 +1,21 @@
 # Certification Notes — Dynamic Matrix Heatmap
 
-**Version 1.2.0.1 · TCViz**
+**Version 1.3.0.0 · TCViz**
 
 > The text to paste into *Notes for certification* is `docs/CERTIFICATION-NOTES-SHORT.txt`: that field
 > truncates at 2,500 characters without warning. This file is the full reference, reached through the
 > `certification` branch.
 
 ---
+
+## 1.3.0.0 — what changed for review
+
+- **Ratios** (new Format card, free): numerator and denominator chosen among the bound measures. Every cell, row/column total and grand total is SUM(numerator) / SUM(denominator) over its own rows, never a sum of row ratios. Default format 0.0%; Show as is fixed to Absolute for a ratio.
+- **Dynamic format strings:** `general.formatString` declared; the per-row format is used when all rows share it, otherwise the column format.
+- **Accessibility card** (free): High contrast Automatic/On (On forces black on white), focus colour and width, minimum text size.
+- **Common TCViz "Pro preview" watermark**, only in edit mode without a licence.
+- **Style template:** Report theme + 6 collection styles (free) replace the 1.2 templates; reports saved with a 1.2 template still render.
+- **Legend card** (free, off by default): colour scale with min and max.
 
 ## 1.2.0.1 — what changed for review
 

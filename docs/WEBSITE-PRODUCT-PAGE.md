@@ -1,6 +1,6 @@
 # Dynamic Matrix Heatmap — Product Page Content
 
-**Version 1.2.0.1 · TCViz**
+**Version 1.3.0.0 · TCViz**
 Video: https://www.youtube.com/watch?v=pPf0Bu0H11U
 
 Content for the four tabs of the product page on the TCViz website. Rules: compare only with the
@@ -182,6 +182,16 @@ slicer selection.
 ---
 
 # TAB 4 — CHANGELOG
+
+## 1.3.0.0 — November 2026
+
+Ratios that add up.
+
+- Ratios: margin ÷ sales and any other numerator ÷ denominator, computed as SUM ÷ SUM in every cell and total, so a margin % no longer adds up to nonsense
+- Report theme and the six TCViz collection styles, free
+- Legend with the colour scale and its min and max (off by default)
+- Accessibility card: forced high contrast, focus colour and width, minimum text size
+- Dynamic format strings
 
 ## 1.2.0.0 — 12 October 2026
 
