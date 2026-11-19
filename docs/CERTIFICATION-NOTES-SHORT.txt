@@ -1,41 +1,47 @@
-Dynamic Matrix Heatmap 1.2.0.1 - GUID dynamicMatrixHeatmap790912782D2A48CE80E680D64C793458
+Dynamic Matrix Heatmap 1.3.0.0 - GUID dynamicMatrixHeatmap790912782D2A48CE80E680D64C793458
 
 SOURCE CODE
 github.com/tinocallarisa-web/dynamic-matrix-heatmap, branch "certification".
 PUBLIC: no credentials needed, none included here.
-Full notes in docs/CERTIFICATION-NOTES.md.
 
 TESTING THE PREMIUM FEATURES - NO KEY NEEDED
-There is no activation key: Pro is granted by the AppSource plan through
-IVisualLicenseManager, so none exists outside the marketplace. You do not need one.
-Import this .pbiviz and open a report in EDIT mode without a licence: each Pro
-capability is drawn WORKING under a "Pro preview" watermark naming it. Reading view
-shows the free result, so a published report never uses an unpaid feature.
+Pro comes from the AppSource plan via IVisualLicenseManager; no key exists. In EDIT
+mode without a licence each Pro capability is drawn WORKING under a "Pro preview"
+watermark naming it. Reading view shows the free result.
 
-WHAT CHANGED SINCE 1.2.0.0
-1. Start screen (supportsLandingPage): insert the visual with no fields. It shows the
-steps with the real well names, three links and one line on what Pro adds (text only,
-no purchase UI). It adapts to the visual size and to high contrast.
-2. Links open ONLY on click or Enter, through host.launchUrl: support page, YouTube
-video, tcviz.com product page. The visual makes no request of its own.
-3. The visual's own texts (side panel, notes, start screen) travel in the bundle in
-12 languages: Desktop only resolves keys declared in capabilities.json.
-4. Licence: a new plan dynamic-matrix-heatmap-pro replaces one published with a wrong
-price; both are accepted, matched on the full Service ID.
+WHAT CHANGED SINCE 1.2.0.1
+1. Ratios (new Format card, free): numerator / denominator chosen among the bound
+measures; every cell and total is SUM(num) / SUM(den) over its rows.
+2. general.formatString declared (dynamic format strings).
+3. Accessibility card (free): High contrast Automatic/On, Focus color, Focus width,
+Minimum text size.
+4. Common TCViz "Pro preview" watermark (edit mode, no licence only).
+5. Style template: Report theme + 6 TCViz collection styles (free) replace the 1.2
+templates; reports saved with a 1.2 template still render as before.
+6. Legend card (free, off by default): colour scale with min and max values.
+
+HOW TO TEST RATIOS
+Bind 2 Dimensions and Margin and Sales (Sum). Format -> Ratios: Ratio 1 numerator =
+Margin, denominator = Sales. In the visual choose "Margin ÷ Sales" in Value. Change
+X and Y: every cell, row/column total and the grand total is SUM(Margin)/SUM(Sales).
+Show as is fixed to Absolute for a ratio.
 
 WHAT TO CHECK
-Empty visual: start screen; resize it. Then bind 4 Dimensions and 2 Measures, pick X,
-Y, Value. Editing, no licence: Show as and Group rows appear with the watermark. Click
-a cell: other visuals filter. Bookmark, leave, return: the selection comes back.
+Pick X, Y, Value. Click a cell: other visuals filter. Bookmark, leave, return: the
+selection comes back. Tab to a cell, Enter selects it. Accessibility -> High contrast
+On: black on white, no colour scale.
+Format -> Legend -> Show legend; Style template -> Aurora.
 
 FETCHMOREDATA WARNING
 pbiviz only detects fetchMoreData for table mappings; this visual is categorical and
 calls host.fetchMoreData(true), capped at 20 segments.
 
 PRIVACY
-No network calls, no telemetry. privileges []. The start-screen icon is embedded in
-the package. persistProperties stores the view in the .pbix. No innerHTML.
+No network calls, no telemetry. privileges []. persistProperties stores the view
+in the .pbix. No innerHTML.
 
-Rendering events: one started/finished pair per update(). eslint 0.
+Rendering events: one started/finished pair per update(). eslint 0, npm audit 0.
 Video https://www.youtube.com/watch?v=pPf0Bu0H11U
-Support/privacy/terms: tinocallarisa-web.github.io/dynamic-matrix-heatmap/
+Support https://tinocallarisa-web.github.io/dynamic-matrix-heatmap/support.html
+Privacy https://tinocallarisa-web.github.io/dynamic-matrix-heatmap/privacy.html
+Terms https://tinocallarisa-web.github.io/dynamic-matrix-heatmap/terms.html

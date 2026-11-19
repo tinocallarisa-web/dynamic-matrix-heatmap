@@ -154,6 +154,7 @@
   <a href="#format">Format Pane</a>
   <a href="#bar">The bar</a>
   <a href="#exact">Exact numbers</a>
+  <a href="#ratios">Ratios</a>
   <a href="#sorting">Sorting</a>
   <a href="#interaction">Selection</a>
   <a href="#accessibility">Accessibility</a>
@@ -170,7 +171,7 @@
   <div class="searchbox">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
          stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="docsearch" type="search" placeholder="Search the documentation — try &quot;average&quot;, &quot;Others&quot;, &quot;Show as&quot;…"
+    <input id="docsearch" type="search" placeholder="Search the documentation — try &quot;average&quot;, &quot;ratio&quot;, &quot;legend&quot;, &quot;Others&quot;, &quot;Show as&quot;…"
            autocomplete="off" aria-label="Search the documentation">
     <button id="searchclear" type="button" aria-label="Clear search" hidden>&times;</button>
   </div>
@@ -179,18 +180,33 @@
 
 <div class="wrap">
 
-  <div class="verpill">Visual v1.2.0.0 &nbsp;·&nbsp; docs updated 12 Oct 2026 &nbsp;·&nbsp; <a href="changelog.html">what's new</a></div>
+  <div class="verpill">Visual v1.3.0.0 &nbsp;·&nbsp; docs updated 19 Nov 2026 &nbsp;·&nbsp; <a href="changelog.html">what's new</a></div>
 
   <p class="lead"><strong>An interactive pivot table with a heatmap.</strong> The people reading your report pick the
   rows, the columns, the value and how it is shown — from dropdowns inside the visual, without edit rights.
   Supported Power BI features: cross-filtering by cell (and by group), Ctrl+click multi-select, highlighting ·
   <strong>bookmarks</strong> · tooltips · context menu · <strong>custom color rules</strong> ·
   <strong>format on the canvas</strong> (on-object) · keyboard navigation · high contrast ·
-  <strong>number formats from the model</strong> · <strong>12 panel languages</strong> · data loaded in segments
+  <strong>number formats from the model</strong>, including dynamic format strings · <strong>12 panel languages</strong> · data loaded in segments
   past 30,000 rows. Pivot: <strong>Show as</strong> absolute or % in the visual, <strong>row groups with subtotals</strong>
   that open and close, <strong>Others</strong> so totals always add up, sorting by name, total or any column,
   days and months in calendar order, <strong>order by similarity</strong>, exact averages and distinct counts with
-  <strong>Detail (rows)</strong>, 12 color schemes and 5 style templates.</p>
+  <strong>Detail (rows)</strong>, <strong>exact ratios at any level</strong> (margin %, price per unit), 12 color schemes, 7 collection styles and a color legend.</p>
+
+  <!-- What's new -->
+  <h2 id="whats-new">What's new in 1.3.0.0</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Ratios</strong> <span class="badge badge-free">Free</span> — a new Format card. Build up to two ratios from two measures of the Measures well (margin ÷ sales, sales ÷ units). Every cell, row total, column total and the grand total is computed as SUM(numerator) ÷ SUM(denominator) over its own rows, so the ratio is exact at any level. The ratio appears as one more option in Value. See <a href="#ratios">Ratios</a>.</li>
+      <li><strong>The note on non-additive measures</strong> now points to Format → Ratios.</li>
+      <li><strong>Dynamic format strings.</strong> When every row of a measure carries the same dynamic format string — a currency chosen in the report, a calculation group — cells and totals use it; otherwise the column's format.</li>
+      <li><strong>Collection styles</strong> <span class="badge badge-free">Free</span> — Report theme plus Boardroom, Ledger, Editorial, Signal, Aurora and Terrace, the same seven styles as the other TCViz visuals, replace the 1.2 templates. Reports saved with a 1.2 template open as before. See <a href="#format">Format Pane</a>.</li>
+      <li><strong>Legend</strong> <span class="badge badge-free">Free</span> — a new card that draws the color scale with its lowest and highest value below or above the table. Off by default.</li>
+      <li><strong>Accessibility card</strong> <span class="badge badge-free">Free</span> — high contrast on demand, focus color and width, and a minimum text size. See <a href="#accessibility">Accessibility</a>.</li>
+      <li><strong>Pro preview watermark.</strong> While you edit without a licence, the watermark now names the Pro features in use.</li>
+    </ul>
+    <p>Free and Pro are otherwise unchanged. <a href="changelog.html">Full changelog</a>.</p>
+  </div>
 
   <!-- Video -->
   <div class="video-wrap">
@@ -227,8 +243,8 @@
   <table>
     <tr><th>Dropdown</th><th>What it does</th></tr>
     <tr><td><strong>X axis</strong> · <strong>Y axis</strong></td><td>The dimensions in the columns and in the rows.</td></tr>
-    <tr><td><strong>Value</strong></td><td>The measure shown in the cells (and the distinct counts of Detail fields, Pro).</td></tr>
-    <tr><td><strong>Show as</strong> <span class="badge badge-pro">Pro</span></td><td>Absolute, % of row, % of column or % of grand total. Each measure remembers its own, so the same measure never needs to be added twice.</td></tr>
+    <tr><td><strong>Value</strong></td><td>The measure shown in the cells, the ratios defined in Format → Ratios, and the distinct counts of Detail fields (Pro).</td></tr>
+    <tr><td><strong>Show as</strong> <span class="badge badge-pro">Pro</span></td><td>Absolute, % of row, % of column or % of grand total. Each measure remembers its own, so the same measure never needs to be added twice. Fixed to Absolute when a ratio is in Value.</td></tr>
     <tr><td><strong>Totals</strong> <span class="badge badge-pro">Pro</span></td><td>A tick box that adds the total column and row. Format → Values → Show totals sets how the report opens; the reader's choice is kept.</td></tr>
     <tr><td><strong>Group rows</strong> <span class="badge badge-pro">Pro</span></td><td>A third dimension that groups the rows, with a subtotal row per group, colored on its own scale — with every group closed, the pivot is a heatmap of the groups. Click a group to open or close it; the corner button opens or closes all. Appears with three or more dimensions.</td></tr>
   </table>
@@ -241,7 +257,36 @@
       <li><strong>Sum, Min, Max and Count</strong> combine exactly. Always.</li>
       <li><strong>Average</strong> needs <strong>Detail (rows)</strong> to be exact. Without it the visual combines averages, and a note says so while you edit.</li>
       <li><strong>Count (Distinct)</strong> — set it in the field well as usual. If that column is also in Dimensions or Detail (rows), the visual counts it exactly for any X/Y pair. If not, a note says the number may not be exact and how to fix it.</li>
-      <li><strong>Ratios and DAX measures</strong> that are not additive are flagged the same way: bind only the dimensions you compare, or use an additive measure.</li>
+      <li><strong>Ratios</strong> — margin %, price per unit, conversion rate — cannot be re-aggregated: adding or averaging percentages gives a wrong number. Build them in <strong>Format → Ratios</strong> from two additive measures and they are exact at any level (see <a href="#ratios">Ratios</a>).</li>
+      <li><strong>Other DAX measures</strong> that are not additive are flagged with a note while you edit: bind only the dimensions you compare, or use an additive measure.</li>
+    </ul>
+  </div>
+
+  <!-- Ratios -->
+  <h2 id="ratios">Ratios <span class="badge badge-free">Free</span></h2>
+  <div class="card">
+    <p><strong>Why a ratio needs its own card.</strong> The visual receives each measure aggregated at the grain of every dimension you bound, and combines the rest itself. A ratio measure cannot be combined that way: adding or averaging percentages gives a wrong number. Summing a margin % across channels gave <strong>72.5 %</strong> where the true margin was <strong>21.9 %</strong>.</p>
+    <p>A ratio built in <strong>Format → Ratios</strong> divides sums instead: every cell, row total, column total and the grand total is <strong>SUM(numerator) ÷ SUM(denominator)</strong> over the rows of that cell. It is exact at any level, whatever the X and Y axes.</p>
+  </div>
+  <div class="card">
+    <h3>Step by step: margin % as Margin ÷ Sales</h3>
+    <ul>
+      <li><strong>1.</strong> Put <em>Margin</em> and <em>Sales</em> in <strong>Measures</strong> — both additive (Sum). Say Margin is first and Sales second.</li>
+      <li><strong>2.</strong> Open <strong>Format → Ratios</strong>. In <em>Ratio 1: numerator</em> pick <em>Margin</em>; in <em>Ratio 1: denominator</em> pick <em>Sales</em>.</li>
+      <li><strong>3.</strong> Optional: type a name in <em>Ratio 1: name</em> — for example <em>Margin %</em>. Left empty, it is called <em>Margin ÷ Sales</em>.</li>
+      <li><strong>4.</strong> Optional: <em>Ratio 1: format</em> is <code>0.0%</code> by default. Any Power BI format string can be typed: <code>0.00%</code>, <code>#,0.00</code>, <code>0.000</code>.</li>
+      <li><strong>5.</strong> In the visual, choose the ratio in <strong>Value</strong>. Change X and Y freely: every cell and total stays the true margin.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Good to know</h3>
+    <ul>
+      <li>Two ratios can be defined (Ratio 1 and Ratio 2). Numerator and denominator must be two different measures.</li>
+      <li>Both measures must be <strong>additive</strong> — sums or counts. A ratio of two averages is not exact.</li>
+      <li>The dropdowns keep the measure's <strong>position</strong> in the Measures well. If you reorder the measures, the ratio follows the position, not the name: check it after reordering.</li>
+      <li>With a ratio in Value, <strong>Show as</strong> stays on Absolute: a % of row of a ratio means nothing.</li>
+      <li>A cell whose denominator adds up to zero is left empty.</li>
+      <li>Ratios are free in both tiers: they fix a number, they do not add a reading. Without Pro, the free limit of 2 measures still applies, so a ratio is built from the first two measures of the well.</li>
     </ul>
   </div>
 
@@ -249,18 +294,23 @@
   <h2 id="format">Format Pane</h2>
   <div class="card">
     <h3>Style template</h3>
-    <p><strong>Classic</strong>, <strong>Clean</strong> (blues, spaced rounded cells), <strong>Tiles</strong> (GitHub-style activity tiles), <strong>Contrast</strong> (red–yellow–green), <strong>Compact</strong> (small rows and text). A template only fills in what you have not set yourself.</p>
+    <p><strong>Report theme</strong> (the usual look, with text in the report theme's foreground color) and six collection styles shared with the other TCViz visuals: <strong>Boardroom</strong>, <strong>Ledger</strong>, <strong>Editorial</strong>, <strong>Signal</strong>, <strong>Aurora</strong> and <strong>Terrace</strong>. All free.</p>
+    <p>A style sets the heatmap scale — from the style's background to its main color —, the header text and background, the colors of the controls panel and the legend text; Ledger and Editorial use a serif font, and the dark styles, Boardroom and Aurora, paint the visual's background. A style only fills in what you have not set yourself.</p>
+    <p>Reports saved with a 1.2 template (Clean, Tiles, Contrast, Compact) open exactly as before; those templates are no longer offered in the list.</p>
   </div>
   <div class="card">
     <table>
       <tr><th>Card</th><th>Settings</th></tr>
       <tr><td>Values</td><td>Show totals <span class="badge badge-pro">Pro</span> — whether the total column and row are on when the report opens; readers switch them with the Totals box.</td></tr>
+      <tr><td>Ratios <span class="badge badge-free">Free</span></td><td>Ratio 1 and Ratio 2, each with numerator and denominator (chosen among the measures in the Measures well), name (default <em>Numerator ÷ Denominator</em>) and format (default <code>0.0%</code>; any Power BI format string). See <a href="#ratios">Ratios</a>.</td></tr>
       <tr><td>Heatmap colors</td><td>12 color schemes — Orange, Blues, Greens, Purples, Greys, Red–yellow–green, Green–yellow–red, Blue–white–red, Viridis and Cividis (colour-blind safe), Activity — or Custom with your own minimum, middle and maximum colors.</td></tr>
       <tr><td>Color rules</td><td>Up to three rules: <em>greater than or equal to</em> or <em>less than or equal to</em> a value paints the cell with its own color, over the gradient. The first rule that matches wins. Percentages are written as fractions (0.25 for 25%).</td></tr>
       <tr><td>Rows and columns</td><td>Row order and column order (Automatic, name A–Z or Z–A, total high–low or low–high); Maximum rows and Maximum columns (default 25, up to 200); Group the rest as Others; Order rows / columns by similarity <span class="badge badge-pro">Pro</span>.</td></tr>
       <tr><td>Empty cells</td><td>Blank, dash, zero or grey fill.</td></tr>
       <tr><td>Text</td><td>Font, size and color of axis labels — the row and column headers — and their background; font, size and color of the values; font, size, color and background of the controls.</td></tr>
       <tr><td>Layout</td><td>Controls (left panel, top bar, or hidden in reading view), row height, column width, column header orientation (horizontal, vertical, diagonal), space between cells, cell corner radius.</td></tr>
+      <tr><td>Legend <span class="badge badge-free">Free</span></td><td>Show legend (off by default), Position (Bottom or Top), Text size, Text color. Draws the color scale as a gradient between the lowest and highest value, right below or above the table. With color rules on it adds <em>Colour rules take precedence</em>. Not drawn in high contrast, where the scale is dropped.</td></tr>
+      <tr><td>Accessibility <span class="badge badge-free">Free</span></td><td>High contrast (Automatic or On), Focus color, Focus width, Minimum text size. See <a href="#accessibility">Accessibility</a>.</td></tr>
     </table>
     <p>Text on dark cells turns white automatically, unless you set the value color yourself.</p>
   </div>
@@ -298,20 +348,32 @@
   <h2 id="accessibility">Accessibility</h2>
   <div class="card">
     <ul>
-      <li><strong>Keyboard:</strong> Tab through the dropdowns, headers and cells; <code>Enter</code> or <code>Space</code> selects a cell (<code>Ctrl</code> to add), sorts by a column header or opens and closes a group.</li>
+      <li><strong>Keyboard:</strong> <code>Tab</code> and <code>Shift+Tab</code> move through the panel buttons and dropdowns, the column headers, the group rows and the cells. On a cell, <code>Enter</code> or <code>Space</code> selects it (<code>Ctrl+Enter</code> adds it to the selection); on a column header it sorts the rows by that column; on a group row it opens or closes the group. In a dropdown, the arrow keys change the value.</li>
+      <li><strong>Visible focus:</strong> the element with the keyboard focus is outlined.</li>
       <li><strong>Screen readers:</strong> column headers announce their sort order; groups announce whether they are open.</li>
       <li><strong>High contrast:</strong> with a Windows high-contrast theme the color scale gives way to the system colors, and selected cells get a system-colored outline.</li>
       <li>Two colour-blind safe schemes: Viridis and Cividis.</li>
     </ul>
+  </div>
+  <div class="card">
+    <h3>Accessibility card (Format pane)</h3>
+    <table>
+      <tr><th>Setting</th><th>What it does</th></tr>
+      <tr><td><strong>High contrast</strong></td><td><em>Automatic</em> follows the Windows setting. <em>On</em> shows the visual in black on white without needing the Windows theme; the heatmap color scale is dropped, as in Windows high contrast, and the values carry the reading.</td></tr>
+      <tr><td><strong>Focus color</strong></td><td>Color of the keyboard focus outline on headers, cells and controls. In high contrast, the theme's selection color is used instead.</td></tr>
+      <tr><td><strong>Focus width</strong></td><td>Thickness of that outline, 1 to 6 px (default 2).</td></tr>
+      <tr><td><strong>Minimum text size</strong></td><td>No text in cells, headers or controls is drawn smaller than this (default 6, up to 24), whatever the Text card or a style template says.</td></tr>
+    </table>
   </div>
 
   <!-- Free / Pro -->
   <h2 id="free-pro">Free, Pro and the Pro preview</h2>
   <table>
     <tr><th>Capability</th><th>Free</th><th>Pro</th></tr>
-    <tr><td>Pivot with X / Y / Value dropdowns, heatmap, color schemes and rules, templates</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Pivot with X / Y / Value dropdowns, heatmap, color schemes and rules, collection styles, legend</td><td>✓</td><td>✓</td></tr>
     <tr><td>Others, sorting, calendar order, Detail (rows) for exact averages</td><td>✓</td><td>✓</td></tr>
-    <tr><td>Cross-filtering, bookmarks, tooltips, keyboard, high contrast, format on the canvas, 12 languages</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Ratios (exact at any level)</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Cross-filtering, bookmarks, tooltips, keyboard, Accessibility card, format on the canvas, 12 languages</td><td>✓</td><td>✓</td></tr>
     <tr><td>Dimensions · Measures</td><td>3 · 2</td><td>10 · 5</td></tr>
     <tr><td>Show as % of row, column or grand total</td><td>—</td><td>✓</td></tr>
     <tr><td>Totals · Group rows with subtotals · Order by similarity</td><td>—</td><td>✓</td></tr>
@@ -319,7 +381,7 @@
   </table>
   <div class="card">
     <ul>
-      <li>While you <strong>edit</strong> a report without a licence, the Pro capabilities you use are shown working under a <em>Pro preview</em> watermark, and Power BI shows how to get a licence.</li>
+      <li>While you <strong>edit</strong> a report without a licence, the Pro capabilities you use are shown working under a <em>Pro preview</em> watermark that names the Pro features in use, and Power BI shows how to get a licence.</li>
       <li>In <strong>reading view</strong> the free result is shown: the first 3 dimensions and 2 measures, absolute values, no totals or groups — with a short note and no watermark.</li>
       <li>Where Power BI cannot check licences (Publish to Web, embedding, PDF or PowerPoint export) the free result is shown.</li>
     </ul>
@@ -330,6 +392,12 @@
   <table>
     <tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
     <tr><td>An average differs from the native matrix</td><td>Without Detail (rows), the visual can only combine the averages Power BI sent.</td><td>Put an ID in Detail (rows): order, ticket or customer.</td></tr>
+    <tr><td>A margin % or another ratio changes, or looks wrong, when you change the axes</td><td>A ratio measure is being re-aggregated: adding or averaging percentages gives a wrong number.</td><td>Build it in <strong>Format → Ratios</strong> from two additive measures (Margin and Sales) and choose the ratio in Value.</td></tr>
+    <tr><td>A ratio shows the wrong measures</td><td>The measures were reordered in the Measures well; a ratio keeps positions, not names.</td><td>Pick the numerator and denominator again in Format → Ratios.</td></tr>
+    <tr><td>A ratio does not appear in Value</td><td>Numerator or denominator is (none), both are the same measure, or a measure was removed.</td><td>Pick two different measures in Format → Ratios.</td></tr>
+    <tr><td>The style template I used in 1.2 is not in the list</td><td>Clean, Tiles, Contrast and Compact were replaced by the collection styles in 1.3.</td><td>Nothing to do: saved reports keep their look. Pick a new style only if you want to change it.</td></tr>
+    <tr><td>The legend does not appear</td><td>It is off by default, and it is not drawn in high contrast.</td><td>Format → Legend → Show legend.</td></tr>
+    <tr><td>Show as is greyed out</td><td>A ratio is in Value; a % of row of a ratio means nothing.</td><td>Choose a measure in Value to use Show as.</td></tr>
     <tr><td>A distinct count is too high</td><td>Count (Distinct) cannot be combined unless the visual has the column's values.</td><td>Add that column to Dimensions or Detail (rows) as well.</td></tr>
     <tr><td><em>Others (N)</em> appears</td><td>The axis has more categories than Maximum rows or columns.</td><td>Raise the maximum in Rows and columns, or keep Others so totals add up.</td></tr>
     <tr><td>“Showing a partial dataset”</td><td>Power BI would send more rows than 20 blocks of 30,000.</td><td>Remove a dimension or a Detail field you do not need.</td></tr>
@@ -342,6 +410,8 @@
   <h2 id="faq">FAQ</h2>
   <details><summary>How is this different from the Power BI matrix?</summary><div class="faq-body"><p>In the native matrix the author fixes the rows and columns. Here the reader chooses them — and the value, and how it is shown — from the visual itself, without edit rights. It works like a pivot table with a heatmap.</p></div></details>
   <details><summary>Do I need DAX?</summary><div class="faq-body"><p>No. Drag fields, choose the aggregation in the field well, and switch between absolute and percentages with <strong>Show as</strong> in the visual.</p></div></details>
+  <details><summary>Why is my margin % wrong when I change the axes?</summary><div class="faq-body"><p>The visual receives each measure at the grain of every bound dimension and combines the rest itself. A margin % cannot be combined: adding or averaging percentages gives a wrong number — in one test, 72.5 % where the true margin was 21.9 %. Put Margin and Sales (both sums) in Measures, build the ratio in <strong>Format → Ratios</strong> and choose it in Value: every cell and total is then SUM(Margin) ÷ SUM(Sales), exact at any level. See <a href="#ratios">Ratios</a>.</p></div></details>
+  <details><summary>Are Ratios a Pro feature?</summary><div class="faq-body"><p>No. Ratios are free: they fix a number, they do not add a reading.</p></div></details>
   <details><summary>Can I show the same measure as a value and as a percentage?</summary><div class="faq-body"><p>Add it once and use <strong>Show as</strong> (Pro). Each measure remembers its own choice. Adding the same field twice does not help: Power BI treats both copies as one, so renaming one renames the other.</p></div></details>
   <details><summary>When do I need Detail (rows)?</summary><div class="faq-body"><p>When you show averages, or want distinct counts that are exact for any pair. Sums, minimums, maximums and counts are exact without it.</p></div></details>
   <details><summary>How do I count distinct customers?</summary><div class="faq-body"><p>Add the customer column to Measures and choose <em>Count (Distinct)</em> in its menu, and add the same column to Dimensions or Detail (rows). The visual then counts unique customers per cell, exactly. With Pro, a Detail field is also offered directly in Value.</p></div></details>
@@ -363,7 +433,8 @@
       <p>Questions, ideas or a bug? Email <a href="mailto:support@tcviz.com">support@tcviz.com</a>, ask in
       <a href="https://github.com/tinocallarisa-web/dynamic-matrix-heatmap/discussions" target="_blank">GitHub Discussions</a> or
       <a href="https://github.com/tinocallarisa-web/dynamic-matrix-heatmap/issues/new/choose" target="_blank">open an issue</a>.
-      Licensing questions: include your AppSource order reference.</p>
+      Licensing questions: include your AppSource order reference.
+      Every message is read and answered by a person.</p>
     </div>
   </div>
   <div class="cta">

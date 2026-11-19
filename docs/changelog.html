@@ -23,12 +23,29 @@
 </head>
 <body>
   <h1>Changelog — Dynamic Matrix Heatmap</h1>
-  <p class="meta">Current version <strong>1.2.0.1</strong> &nbsp;|&nbsp;
+  <p class="meta">Current version <strong>1.3.0.0</strong> &nbsp;|&nbsp;
     <a href="support.html">Support</a> &nbsp;|&nbsp;
     <a href="mailto:support@tcviz.com">support@tcviz.com</a></p>
 
   <p>All notable changes to Dynamic Matrix Heatmap are documented here.</p>
   <p>This project follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">Keep a Changelog</a> and the Power BI four-part version scheme (<code>major.minor.patch.build</code>).</p>
+  <h2 id="v1.3.0.0">1.3.0.0 <span class="date">2026-11-19</span></h2>
+  <p>Exact ratios at any level, the collection styles, a colour legend and an Accessibility card.</p>
+  <h3 class="kind kind-added">Added</h3>
+  <ul>
+  <li><strong>Ratios (new Format card, free).</strong> Two ratios, each built from two measures of the Measures well — numerator and denominator, chosen by their position in the well — with an optional name (default "Numerator ÷ Denominator") and a format (default <code>0.0%</code>; any Power BI format string can be typed, such as <code>0.000</code>). The ratio is one more option in the Value dropdown. Every cell, row total, column total and the grand total is computed as SUM(numerator) ÷ SUM(denominator) over the rows of that cell, so it is exact at any level. Why: the visual receives each measure aggregated at the grain of every bound dimension and combines the rest itself, and a ratio measure — margin %, price per unit, conversion rate — cannot be re-aggregated: summing a margin % across channels gave 72.5 % where the true margin was 21.9 %. Both measures must be additive (sums or counts). With a ratio in Value, Show as stays on Absolute, since a % of row of a ratio means nothing. If the measures are reordered in the well, the ratio follows the position. Free in both tiers: it fixes a number, it does not add a reading.</li>
+  <li><strong>Dynamic format strings.</strong> The visual declares the general format string, so when every row of a measure carries the same dynamic format string — a currency chosen in the report, a calculation group — cells and totals use it; otherwise the column's format.</li>
+  <li><strong>Collection styles (free, as the templates were).</strong> Format → Style template now offers Report theme (the usual look, with text in the report theme's foreground colour) and Boardroom, Ledger, Editorial, Signal, Aurora and Terrace — the same seven styles as the other TCViz visuals. A style sets the heatmap scale from the style's background to its main colour, the header text and background, the controls panel colours, the legend text colour and, in Ledger and Editorial, a serif font; Boardroom and Aurora paint the visual's background. A style only fills in what you have not set yourself.</li>
+  <li><strong>Legend (new card, free).</strong> Show legend, Position (Bottom or Top), Text size and Text color. It draws the colour scale as a gradient with the lowest and highest value, right below or above the table; with colour rules on it adds "Colour rules take precedence". Off by default, so saved reports keep their size, and not drawn in high contrast, where the scale is dropped.</li>
+  <li><strong>Accessibility card (last card, free).</strong> High contrast Automatic or On (On draws the visual black on white without the Windows theme, and drops the heatmap color scale as Windows high contrast does); Focus color and Focus width of the keyboard focus on headers, cells and controls (in high contrast, the theme's selection color); Minimum text size (default 6) for cells, headers and controls.</li>
+  </ul>
+  <h3 class="kind kind-changed">Changed</h3>
+  <ul>
+  <li><strong>The note on non-additive measures</strong> now tells the author to build a ratio or percentage in Format → Ratios from two additive measures.</li>
+  <li><strong>The 1.2 templates are replaced by the collection styles.</strong> Reports saved with Clean, Tiles, Contrast or Compact open exactly as before — their settings still apply — but those templates are no longer offered in the list.</li>
+  <li><strong>Pro preview watermark.</strong> While editing without a licence, the visual shows the common TCViz watermark: "Pro preview" and the Pro features in use.</li>
+  </ul>
+  <p>The Free / Pro split is otherwise unchanged.</p>
   <h2 id="v1.2.0.1">1.2.0.1 <span class="date">2026-10-18</span></h2>
   <h3 class="kind kind-added">Added</h3>
   <ul>
