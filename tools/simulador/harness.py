@@ -109,7 +109,7 @@ async def main():
         f = filas()
         print("Ratios exactos")
         sel = {"selectionState": {"xDimension": "Zone", "yDimension": "Product", "valueKey": "r:1"},
-               "ratios": {"ratio1Num": "1", "ratio1Den": "2", "ratio1Name": "Margin rate", "ratio1Format": "0.0%"}, "values": {"showTotals": True}}
+               "ratios": {"ratio1Num": "1", "ratio1Den": "2", "ratio1Name": "Margin rate"}, "values": {"showTotals": True}}
         pg = await page(b, "sim_pro", dv(sel), 900, 520, name="01_ratio_margen")
         cells = await pg.evaluate(CELLS)
         z, pr = "Barcelona", "Beer"

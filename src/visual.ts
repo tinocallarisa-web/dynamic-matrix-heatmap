@@ -541,6 +541,7 @@ export class Visual implements IVisual {
                     const ni = Number(n.value?.value ?? 0) - 1, di = Number(d.value?.value ?? 0) - 1;
                     if (ni < 0 || di < 0 || ni === di || ni >= measures.length || di >= measures.length) { return; }
                     const name = String(nm.value || "").trim() || `${measures[ni].name} ÷ ${measures[di].name}`;
+                    // Un ratio se lee siempre como porcentaje (decisión de Tino, 19-11-2026); lo escrito a mano manda.
                     valueOptions.push({ key: "r:" + (r + 1), label: name, kind: "ratio", index: ni, num: ni, den: di,
                         fmt: String(fm.value || "").trim() || "0.0%", settingsKey: "ratio:" + (r + 1) });
                 });
