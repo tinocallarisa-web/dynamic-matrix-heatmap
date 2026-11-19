@@ -49,12 +49,43 @@ const SCHEMES: Record<string, [string, string, string]> = {
  * tocado (lo que no está en metadata.objects), así que un ajuste a mano siempre gana.
  */
 const TEMPLATES: Record<string, [string, string, any][]> = {
-    classic: [],
+    classic: [],   // Tema del informe: se rellena en cada dibujo con la tinta del tema (reportTemplate)
     clean: [["layout", "cellGap", 2], ["layout", "cellRadius", 4], ["heatmap", "scheme", "blues"]],
     tiles: [["layout", "cellGap", 4], ["layout", "cellRadius", 8], ["layout", "rowHeight", 40], ["layout", "columnWidth", 72], ["heatmap", "scheme", "github"]],
     contrast: [["heatmap", "scheme", "trafficUp"], ["text", "valueFontSize", 13], ["layout", "cellGap", 1]],
     compact: [["layout", "rowHeight", 20], ["layout", "columnWidth", 56], ["text", "valueFontSize", 10], ["text", "labelFontSize", 10]]
 };
+
+/**
+ * Estilos de la colección TCViz (1.3), con los mismos tokens que Treemap, Box & Whisker, Radar o Bullet. En un heatmap
+ * la escala va del fondo al color principal del estilo; cabeceras, textos y barra de controles con su tinta.
+ * Todos gratis, como las plantillas de la 1.2. Las plantillas antiguas siguen en TEMPLATES para los informes guardados.
+ */
+interface StyleTokens { bg: string; text: string; axis: string; grid: string; main: string; font?: string; grad?: string; }
+const STYLE_TOKENS: Record<string, StyleTokens> = {
+    boardroom: { bg: "#16263D", text: "#F2F0E8", axis: "#9FB0C6", grid: "#2A3E5C", main: "#C9A45C" },
+    ledger:    { bg: "#FBF8EF", text: "#231F16", axis: "#6E6652", grid: "#D9D2BE", main: "#7A1F1F", font: "Georgia, serif" },
+    editorial: { bg: "#FFFFFF", text: "#111111", axis: "#5F5F5F", grid: "#E2E2E2", main: "#D7263D", font: "Georgia, serif" },
+    signal:    { bg: "#FFFFFF", text: "#14202B", axis: "#566472", grid: "#D9DEE4", main: "#1F7A4D" },
+    aurora:    { bg: "#10395E", text: "#FFFFFF", axis: "#C5D3E3", grid: "#3A5C7E", main: "#7CE7D0", grad: "linear-gradient(135deg, #1B1147, #10395E 50%, #0B5A5E)" },
+    terrace:   { bg: "#FBF5EC", text: "#3A2A1E", axis: "#7A6450", grid: "#E5D6C2", main: "#B5532A" },
+};
+function mixHex(a: string, b: string, t: number): string {
+    const p = (h: string) => { const n = parseInt(h.replace("#", "").slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    const x = p(a), y = p(b);
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+for (const k of Object.keys(STYLE_TOKENS)) {
+    const t = STYLE_TOKENS[k];
+    TEMPLATES[k] = [
+        ["heatmap", "scheme", "custom"], ["heatmap", "minColor", mixHex(t.bg, t.main, 0.06)],
+        ["heatmap", "midColor", mixHex(t.bg, t.main, 0.5)], ["heatmap", "maxColor", t.main],
+        ["text", "labelColor", t.text], ["text", "labelBackground", mixHex(t.bg, t.grid, 0.6)],
+        ["text", "controlsBackground", mixHex(t.bg, t.text, 0.05)], ["text", "controlsFontColor", t.text],
+        ["legend", "color", t.axis],
+        ...(t.font ? [["text", "labelFontFamily", t.font], ["text", "valueFontFamily", t.font], ["text", "controlsFontFamily", t.font]] as [string, string, any][] : []),
+    ];
+}
 
 /** Clave interna de la categoría "Otros": no puede coincidir con un valor real. */
 const OTH = "\u0002others";
@@ -404,6 +435,7 @@ export class Visual implements IVisual {
      */
     private renderFromDataView(dataView: powerbi.DataView): void {
         this.lastDataView = dataView;
+        if (this.legendEl) { this.legendEl.remove(); this.legendEl = null; }   // se vuelve a dibujar con la tabla
 
         this.formattingSettings = this.formattingSettingsService.populateFormattingSettingsModel(
             VisualFormattingSettingsModel,
@@ -1886,6 +1918,7 @@ export class Visual implements IVisual {
             table.querySelectorAll<HTMLElement>("th").forEach(th => { th.style.backgroundColor = fondo; });
         }
         this.scrollEl.appendChild(table);
+        this.renderLegend(globalMin, globalMax, cMin, cMid, cMax, fmt, !!rules.length);
         // El aviso de medida no exacta se calcula aquí, después de pintar la barra de avisos:
         // sin esto salía un dibujo tarde, en la actualización siguiente.
         if (!this.partialShown) {
@@ -1952,6 +1985,13 @@ export class Visual implements IVisual {
     /** Aplica la plantilla de estilo a lo que el autor no ha tocado. */
     private applyTemplate(objects: powerbi.DataViewObjects | undefined): void {
         const name = (objects?.["style"]?.["template"] as string) || "classic";
+        // Tema del informe (1.3): textos con la tinta del tema. Con el tema por defecto es el #252423 de siempre.
+        const pal: any = this.host.colorPalette;
+        const ink = pal?.foreground?.value || "#252423";
+        TEMPLATES.classic = [["text", "labelColor", ink], ["text", "controlsFontColor", ink]];
+        // Fondo del visual: el del estilo de la colección (nada con el tema del informe ni en alto contraste).
+        const tk = STYLE_TOKENS[name];
+        this.target.style.background = tk && !this.isHighContrast ? (tk.grad || tk.bg) : "";
         const list = TEMPLATES[name] || [];
         const cards: any[] = (this.formattingSettings as any).cards || [];
         for (const [cardName, prop, val] of list) {
@@ -2225,6 +2265,40 @@ export class Visual implements IVisual {
     // ==========================================================================================
     // Helpers
     // ==========================================================================================
+
+    /**
+     * Leyenda de la escala (1.3): degradado mínimo → máximo con sus valores, encima o debajo de la tabla. No se dibuja en
+     * alto contraste (la escala de color desaparece) ni con la leyenda apagada.
+     */
+    private legendEl: HTMLDivElement | null = null;
+    private renderLegend(min: number, max: number, cMin: string, cMid: string, cMax: string,
+                         fmt: { format(v: number): string }, hayReglas: boolean): void {
+        if (this.legendEl) { this.legendEl.remove(); this.legendEl = null; }
+        const lc = this.formattingSettings.legendCard;
+        if (!lc.show.value || this.isHighContrast) { return; }
+        const el = document.createElement("div");
+        el.className = "dmh-legend";
+        el.setAttribute("role", "img");
+        const fs = this.fsz(Number(lc.fontSize.value) || 11);
+        el.style.cssText = `display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:${fs}px;color:${lc.color.value.value || "#605E5C"};`;
+        const lo = document.createElement("span"); lo.textContent = fmt.format(min);
+        const bar = document.createElement("span");
+        bar.style.cssText = `display:inline-block;width:160px;height:${Math.max(8, Math.round(fs * 0.8))}px;border-radius:2px;` +
+            `background:linear-gradient(90deg, ${cMin}, ${cMid}, ${cMax});border:1px solid rgba(0,0,0,0.12);`;
+        const hi = document.createElement("span"); hi.textContent = fmt.format(max);
+        el.appendChild(lo); el.appendChild(bar); el.appendChild(hi);
+        if (hayReglas) {
+            const nota = document.createElement("span");
+            nota.textContent = this.texto("Visual_LegendRules", "Colour rules take precedence");
+            nota.style.opacity = "0.75";
+            el.appendChild(nota);
+        }
+        el.setAttribute("aria-label", `${this.activeLabel || ""}: ${fmt.format(min)} \u2013 ${fmt.format(max)}`);
+        const top = String(lc.position.value?.value) === "top";
+        // Pegada a la tabla (dentro de la zona que se desplaza), no al borde del visual.
+        if (top) { this.scrollEl.insertBefore(el, this.scrollEl.firstChild); } else { this.scrollEl.appendChild(el); }
+        this.legendEl = el;
+    }
 
     private colorForValue(t: number, minColor: string, midColor: string, maxColor: string): string {
         const clamped = Math.max(0, Math.min(1, t));

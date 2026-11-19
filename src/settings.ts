@@ -152,14 +152,19 @@ class AxesCardSettings extends FormattingSettingsCard {
 class StyleCardSettings extends FormattingSettingsCard {
     template = new formattingSettings.ItemDropdown({
         name: "template", displayName: "Template", displayNameKey: "Visual_Template",
+        // 1.3: el tema del informe (clave "classic", el aspecto de siempre) y los seis estilos de la colección TCViz,
+        // todos gratis como las plantillas de la 1.2. Las plantillas antiguas (clean, tiles, contrast, compact) se
+        // siguen leyendo en los informes guardados (TEMPLATES en visual.ts), pero ya no se ofrecen.
         items: [
-            { value: "classic", displayName: "Classic" },
-            { value: "clean", displayName: "Clean" },
-            { value: "tiles", displayName: "Tiles" },
-            { value: "contrast", displayName: "Contrast" },
-            { value: "compact", displayName: "Compact" }
+            { value: "classic", displayName: "Report theme" },
+            { value: "boardroom", displayName: "Boardroom" },
+            { value: "ledger", displayName: "Ledger" },
+            { value: "editorial", displayName: "Editorial" },
+            { value: "signal", displayName: "Signal" },
+            { value: "aurora", displayName: "Aurora" },
+            { value: "terrace", displayName: "Terrace" }
         ],
-        value: { value: "classic", displayName: "Classic" }
+        value: { value: "classic", displayName: "Report theme" }
     });
     name: string = "style";
     displayName: string = "Style template";
@@ -356,6 +361,23 @@ class RatiosCardSettings extends FormattingSettingsCard {
 }
 
 /**
+ * Leyenda de la escala de color (1.3, gratis): el degradado del heatmap con el valor mínimo y el máximo.
+ * Apagada por defecto para que los informes guardados no cambien de tamaño.
+ */
+const LEGEND_POS = [{ value: "bottom", displayName: "Bottom" }, { value: "top", displayName: "Top" }];
+class LegendCardSettings extends FormattingSettingsCard {
+    show = new formattingSettings.ToggleSwitch({ name: "show", displayName: "Show legend", displayNameKey: "Visual_LegendShow", value: false });
+    position = new formattingSettings.ItemDropdown({ name: "position", displayName: "Position", displayNameKey: "Visual_LegendPosition", items: LEGEND_POS, value: LEGEND_POS[0] });
+    fontSize = new formattingSettings.NumUpDown({ name: "fontSize", displayName: "Text size", displayNameKey: "Visual_LegendFontSize", value: 11 });
+    color = new formattingSettings.ColorPicker({ name: "color", displayName: "Text color", displayNameKey: "Visual_LegendColor", value: { value: "#605E5C" } });
+
+    name: string = "legend";
+    displayName: string = "Legend";
+    displayNameKey: string = "Visual_Legend";
+    slices: Array<FormattingSettingsSlice> = [this.show, this.position, this.fontSize, this.color];
+}
+
+/**
  * Accesibilidad (1.3): la misma tarjeta que el resto de la cartera. Gratis.
  */
 const HC_ITEMS = [{ value: "auto", displayName: "Automatic (Windows setting)" }, { value: "on", displayName: "On" }];
@@ -384,6 +406,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     emptyCellsCard = new EmptyCellsCardSettings();
     textCard = new TextCardSettings();
     layoutCard = new LayoutCardSettings();
+    legendCard = new LegendCardSettings();
     accessibilityCard = new AccessibilityCardSettings();
 
     cards = [
@@ -396,6 +419,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
         this.emptyCellsCard,
         this.textCard,
         this.layoutCard,
+        this.legendCard,
         this.accessibilityCard
     ];
 }

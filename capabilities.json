@@ -672,23 +672,38 @@
             "enumeration": [
               {
                 "value": "classic",
-                "displayName": "classic"
+                "displayName": "Report theme",
+                "displayNameKey": "Visual_Item_classic"
               },
               {
-                "value": "clean",
-                "displayName": "clean"
+                "value": "boardroom",
+                "displayName": "Boardroom",
+                "displayNameKey": "Visual_Item_boardroom"
               },
               {
-                "value": "tiles",
-                "displayName": "tiles"
+                "value": "ledger",
+                "displayName": "Ledger",
+                "displayNameKey": "Visual_Item_ledger"
               },
               {
-                "value": "contrast",
-                "displayName": "contrast"
+                "value": "editorial",
+                "displayName": "Editorial",
+                "displayNameKey": "Visual_Item_editorial"
               },
               {
-                "value": "compact",
-                "displayName": "compact"
+                "value": "signal",
+                "displayName": "Signal",
+                "displayNameKey": "Visual_Item_signal"
+              },
+              {
+                "value": "aurora",
+                "displayName": "Aurora",
+                "displayNameKey": "Visual_Item_aurora"
+              },
+              {
+                "value": "terrace",
+                "displayName": "Terrace",
+                "displayNameKey": "Visual_Item_terrace"
               }
             ]
           }
@@ -917,6 +932,55 @@
           "displayNameKey": "Visual_ClusterCols",
           "type": {
             "bool": true
+          }
+        }
+      }
+    },
+    "legend": {
+      "displayName": "Legend",
+      "displayNameKey": "Visual_Legend",
+      "properties": {
+        "show": {
+          "displayName": "Show legend",
+          "displayNameKey": "Visual_LegendShow",
+          "type": {
+            "bool": true
+          }
+        },
+        "position": {
+          "displayName": "Position",
+          "displayNameKey": "Visual_LegendPosition",
+          "type": {
+            "enumeration": [
+              {
+                "value": "bottom",
+                "displayName": "Bottom",
+                "displayNameKey": "Visual_Item_bottom"
+              },
+              {
+                "value": "top",
+                "displayName": "Top",
+                "displayNameKey": "Visual_Item_top"
+              }
+            ]
+          }
+        },
+        "fontSize": {
+          "displayName": "Text size",
+          "displayNameKey": "Visual_LegendFontSize",
+          "type": {
+            "numeric": true
+          }
+        },
+        "color": {
+          "displayName": "Text color",
+          "displayNameKey": "Visual_LegendColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
           }
         }
       }

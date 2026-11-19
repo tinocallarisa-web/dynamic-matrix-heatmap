@@ -12,7 +12,7 @@ import io, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en-US", "de-DE", "es-ES", "fr-FR", "it-IT", "ja-JP", "ko-KR", "nl-NL", "pl-PL", "pt-BR", "pt-PT", "zh-CN"]
 NUEVOS = json.load(io.open(os.path.join(ROOT, "tools", "i18n_dm_1_3.json"), encoding="utf-8"))
-RUNTIME_NUEVAS = ["Visual_Notice_NonAdditive"]
+RUNTIME_NUEVAS = ["Visual_Notice_NonAdditive", "Visual_LegendRules"]
 
 
 def main():

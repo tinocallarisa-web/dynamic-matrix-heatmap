@@ -147,6 +147,30 @@ async def main():
         check("tarjetas Ratios y Accessibility en el panel", any(u.startswith("ratios") for u in fm) and any(u.startswith("accessibility") for u in fm), str(fm))
         await pg.close()
 
+        print("Estilos de la colección y leyenda")
+        base = {"selectionState": {"xDimension": "Zone", "yDimension": "Product", "valueKey": "m:0"}}
+        for k, bg, main in (("boardroom", "rgb(22, 38, 61)", "rgb(201, 164, 92)"), ("aurora", "gradient", "rgb(124, 231, 208)"), ("signal", "rgb(255, 255, 255)", "rgb(31, 122, 77)")):
+            o = json.loads(json.dumps(base)); o["style"] = {"template": k}
+            pg = await page(b, "sim_pro", dv(o), 900, 520, name=f"07_estilo_{k}")
+            st = await pg.evaluate("""() => ({ bg: document.querySelector('.dmh-root').style.background,
+                cols: Array.from(new Set(Array.from(document.querySelectorAll('td')).map(t => t.style.backgroundColor))) })""")
+            check(f"estilo {k}: fondo del visual y celda máxima con el color del estilo", (bg in st["bg"]) and main in st["cols"], str(st)[:200])
+            await pg.close()
+        o = json.loads(json.dumps(base)); o["style"] = {"template": "tiles"}
+        pg = await page(b, "sim_pro", dv(o), 900, 520, name="08_plantilla_antigua_tiles")
+        sp = await pg.evaluate("() => document.querySelector('table.dmh-table').style.borderSpacing")
+        check("plantilla 1.2 'tiles' sigue aplicando su separación (4 px)", sp == "4px", sp)
+        await pg.close()
+        o = json.loads(json.dumps(base)); o["legend"] = {"show": True}
+        pg = await page(b, "sim_pro", dv(o), 900, 520, name="09_leyenda")
+        lg = await pg.evaluate("() => { const l = document.querySelector('.dmh-legend'); return l ? l.textContent : null; }")
+        check("leyenda: degradado con mínimo y máximo", bool(lg) and len(lg) > 3, str(lg))
+        await pg.close()
+        pg = await page(b, "sim_pro", dv(base), 900, 520)
+        lg = await pg.evaluate("() => !!document.querySelector('.dmh-legend')")
+        check("leyenda apagada por defecto (los informes guardados no cambian)", not lg)
+        await pg.close()
+
         print("Marca de agua común")
         pg = await page(b, "sim_free", dv({"selectionState": {"xDimension": "Zone", "yDimension": "Product", "valueKey": "m:0", "groupDimension": "Channel"}}), 900, 520, view=1, license=True, name="05_marca")
         await pg.wait_for_timeout(400)
