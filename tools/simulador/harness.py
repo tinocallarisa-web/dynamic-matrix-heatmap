@@ -39,8 +39,8 @@ window.powerbi = { visuals: { plugins: {} }, extensibility: {} };
 })();
 """
 
-ZONAS = ["Barcelona", "Girona", "Lleida", "Tarragona"]
-PRODS = ["Beer", "Water", "Wine"]
+ZONAS = ["Barcelona", "Girona", "Lleida", "Tarragona", "Andorra", "Mallorca", "València"]
+PRODS = ["Beer", "Water", "Wine", "Cava", "Soft drinks", "Juice"]
 CANALES = ["Horeca", "Retail", "Online"]
 
 
@@ -102,10 +102,29 @@ async def page(browser, build, data, W=900, H=520, view=0, sys_hc=False, license
 CELLS = "() => Array.from(document.querySelectorAll('td')).map(t => t.textContent.trim()).filter(x => x)"
 
 
+async def ficha(b):
+    """Imágenes de la ficha (1.3): build de prueba con Pro forzado (sin marca de agua)."""
+    async def shot(name, data, W, H):
+        pg = await page(b, "sim_pro", data, W, H, name=name)
+        await pg.close()
+    xy = {"xDimension": "Zone", "yDimension": "Product"}
+    await shot("60_central", dv({"selectionState": {**xy, "valueKey": "m:1"}, "layout": {"controlsPosition": "top"}}), 852, 354)
+    await shot("60_free", dv({"selectionState": {**xy, "valueKey": "m:1"}, "layout": {"controlsPosition": "top"}}), 900, 420)
+    await shot("60_pro", dv({"selectionState": {**xy, "valueKey": "m:1", "groupDimension": "Channel"}, "values": {"showTotals": True}}), 1000, 760)
+    await shot("60_hero", dv({"selectionState": {**xy, "valueKey": "r:1"}, "values": {"showTotals": True}, "legend": {"show": True},
+                              "ratios": {"ratio1Num": "1", "ratio1Den": "2", "ratio1Name": "Margin rate"}}), 1080, 560)
+    for k, (w, hh) in {"l": (900, 520), "m": (520, 330), "s": (340, 190)}.items():
+        await shot("61_size_" + k, dv({"selectionState": {**xy, "valueKey": "m:1"}}), w, hh)
+    for k in ("boardroom", "ledger", "editorial", "signal", "aurora", "terrace"):
+        await shot("62_style_" + k, dv({"selectionState": {**xy, "valueKey": "m:1"}, "style": {"template": k}, "layout": {"controlsPosition": "top"}}), 900, 400)
+
+
 async def main():
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch()
+        if "ficha" in sys.argv:
+            await ficha(b); await b.close(); print(f"{len(FALLOS)} fallos"); return
         f = filas()
         print("Ratios exactos")
         sel = {"selectionState": {"xDimension": "Zone", "yDimension": "Product", "valueKey": "r:1"},
